@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242a2d">
+  <link rel="manifest" href="manifest.json">
+<title>Förderverein am Wildfang</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #191d20;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 470px;
+  min-height: 100vh;
+  margin: auto;
+  background: #242a2d;
+  padding-bottom: 80px;
+}
+
+header {
+  position: relative;
+  background: #30383a;
+  border-bottom: 4px solid #e88936;
+  padding: 25px 18px;
+  min-height: 145px;
+}
+
+header h1 {
+  font-size: 16px;
+  line-height: 1.2;
+  margin: 10px 0;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  font-size: 12px;
+  color: #e0e7e2;
+}
+
+header small {
+  color: #c7d5cd;
+  font-size: 11px;
+}
+
+.logo {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 70px;
+  height: auto;
+  padding: 4px;
+  background: white;
+  border: 2px solid #e88936;
+  border-radius: 9px;
+}
+
+main {
+  padding: 18px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card {
+  background: #30383a;
+  border: 2px solid #279667;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.card.orange {
+  border-color: #e88936;
+}
+
+.hero {
+  background: #30383a;
+  border: 2px solid #279667;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tile {
+  background: #30383a;
+  border: 2px solid #e88936;
+  color: white;
+  border-radius: 13px;
+  padding: 17px 10px;
+  text-align: center;
+  font-size: 14px;
+  min-height: 90px;
+}
+
+.tile span {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.primary {
+  background: #176144;
+  border: 1px solid #279667;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.secondary {
+  background: #30383a;
+  border: 2px solid #e88936;
+  color: white;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 15px;
+  background: #1d2426;
+  color: white;
+  border: 1px solid #51a981;
+  border-radius: 8px;
+  font-size: 14px;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0 10px 0 0;
+  padding: 0;
+  vertical-align: middle;
+  accent-color: #279667;
+  cursor: pointer;
+}
+
+fieldset {
+  border: 2px solid #279667;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 15px 0 22px;
+}
+
+fieldset legend {
+  color: #f5f5f5;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0 6px;
+}
+
+fieldset label {
+  display: block;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+#eigenerBeitragFeld[hidden] {
+  display: none;
+}  
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.notice {
+  background: #423329;
+  border-left: 4px solid #e88936;
+  padding: 12px;
+  margin: 14px 0;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.stat {
+  color: #6bd3a1;
+  font-size: 29px;
+  font-weight: bold;
+}
+
+nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #242a2d;
+  border-top: 2px solid #279667;
+}
+
+nav button {
+  background: transparent;
+  color: #d4ddd7;
+  border: 0;
+  padding: 12px 2px;
+  font-size: 11px;
+  min-height: 65px;
+}
+
+nav button span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+nav button.active {
+  background: #34443e;
+  color: #ffb16b;
+  font-weight: bold;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffb16b;
+  outline-offset: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <img
+    src="Logo-Foerderverein-250x141.png"
+    class="logo"
+    alt="Logo Förderverein Grundschule am Wildfang"
+  >
+
+  <small>GRUNDSCHULE AM WILDFANG · GRONAU</small>
+  <h1>Förderverein am Wildfang</h1>
+  <p>Gemeinsam mehr für unsere Kinder bewegen.</p>
+</header>
+
+<main id="content" aria-live="polite"></main>
+
+<nav aria-label="Hauptnavigation">
+  <button type="button" data-page="home" class="active">
+    <span>⌂</span>Start
+  </button>
+
+  <button type="button" data-page="events">
+    <span>▦</span>Termine
+  </button>
+
+  <button type="button" data-page="join">
+    <span>♡</span>Mitglied
+  </button>
+
+  <button type="button" data-page="help">
+    <span>✋</span>Helfen
+  </button>
+
+  <button type="button" data-page="board">
+    <span>⚙</span>Vorstand
+  </button>
+</nav>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+<script>
+const content = document.getElementById("content");
+const app = document.querySelector(".app");
+const SUPABASE_URL = "https://dobxwxweyztegnpksguo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qjI4Gb5g2o9oG6LiIBRuKw_yBmP29ZN";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+  
+
+let currentPage = "home";
+let boardDemoOpen = false;
+
+const demoNotice = `
+  <div class="notice">
+    Dies ist eine Testversion.
+    Es werden keine Eingaben gespeichert oder versendet.
+    Der Vorstandsbereich ist nur eine Simulation.
+  </div>
+`;
+
+function showPage(page) {
+  currentPage = page;
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  if (page === "home") {
+    content.innerHTML = `
+      <div class="hero">
+        <h2>Willkommen beim Förderverein</h2>
+
+        <p>
+          Gemeinsam unterstützen wir die Kinder
+          und Projekte der Grundschule am Wildfang.
+        </p>
+
+        <button class="primary" data-page="join">
+          Jetzt Mitglied werden
+        </button>
+      </div>
+
+      <h3>Unsere Angebote</h3>
+
+      <div class="grid">
+        <button class="tile" data-page="events">
+          <span>▦</span>
+          Veranstaltungen
+        </button>
+
+        <button class="tile" data-page="help">
+          <span>✋</span>
+          Helfer werden
+        </button>
+
+        <button class="tile" data-page="join">
+          <span>♡</span>
+          Mitgliedschaft
+        </button>
+
+        <button class="tile" data-page="board">
+          <span>⚙</span>
+          Vorstandsbereich
+        </button>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Aktuelles</h3>
+        <div id="schulnachrichten">
+  <p>Schulnachrichten werden geladen ...</p>
+</div>
+      </div>
+    `;
+  }
+
+ if (page === "events") {
+  content.innerHTML = `
+    <h2>Veranstaltungen</h2>
+
+    <p>
+      Aktuelle Veranstaltungen und Termine
+      der Grundschule am Wildfang.
+    </p>
+
+    <div id="veranstaltungen" aria-live="polite">
+      <p>Veranstaltungen werden geladen ...</p>
+    </div>
+  `;
+
+  ladeVeranstaltungen();
+}
+ if (page === "join") {
+  content.innerHTML = `
+    <h2>Mitglied werden</h2>
+
+    <p>
+      Unterstützen Sie den Förderverein
+      der Grundschule am Wildfang.
+    </p>
+
+    ${demoNotice}
+
+    <div class="card">
+      <form id="demoForm">
+
+        <h3>1. Persönliche Angaben</h3>
+
+        <label>
+          Vorname
+          <input type="text" name="vorname"
+            required maxlength="80">
+        </label>
+
+        <label>
+          Nachname
+          <input type="text" name="nachname"
+            required maxlength="80">
+        </label>
+
+        <label>
+          Straße und Hausnummer
+          <input type="text" name="strasse"
+            required maxlength="120">
+        </label>
+
+        <label>
+          Postleitzahl
+          <input type="text" name="plz"
+            required pattern="[0-9]{5}"
+            inputmode="numeric" maxlength="5">
+        </label>
+
+        <label>
+          Wohnort
+          <input type="text" name="ort"
+            required maxlength="100">
+        </label>
+
+        <label>
+          E-Mail-Adresse
+          <input type="email" name="email" required>
+        </label>
+
+        <label>
+          Telefonnummer (freiwillig)
+          <input type="tel" name="telefon">
+        </label>
+
+        <h3>2. Jährlicher Mitgliedsbeitrag</h3>
+
+        <p>
+          Der Mindestbeitrag beträgt
+          <strong>6,00 € jährlich</strong>.
+          Ein höherer Beitrag ist freiwillig möglich.
+        </p>
+
+        <label>
+          Gewünschter Jahresbeitrag
+          <select id="beitragAuswahl" required>
+            <option value="6">6,00 €</option>
+            <option value="12">12,00 €</option>
+            <option value="24">24,00 €</option>
+            <option value="36">36,00 €</option>
+            <option value="eigener">Eigener Betrag</option>
+          </select>
+        </label>
+
+        <label id="eigenerBeitragFeld" hidden>
+          Eigener Jahresbeitrag in €
+          <input id="eigenerBeitrag"
+            type="number" min="6" step="0.01"
+            placeholder="Mindestens 6,00">
+        </label>
+
+        <h3>3. Zahlungsart</h3>
+
+        <fieldset>
+          <legend>Bitte Zahlungsart auswählen</legend>
+
+          <label>
+            <input type="radio" name="zahlung"
+              value="sepa" required>
+            SEPA-Lastschrift
+          </label>
+
+          <label>
+            <input type="radio" name="zahlung"
+              value="ueberweisung">
+            Banküberweisung
+          </label>
+        </fieldset>
+
+        <p class="notice">
+          Die Bankverbindung beziehungsweise
+          das SEPA-Mandat werden erst bei der
+          sicheren Antragstellung bereitgestellt.
+        </p>
+
+        <h3>4. Beendigung der Mitgliedschaft</h3>
+
+        <fieldset>
+          <legend>
+            Die Mitgliedschaft endet:
+          </legend>
+
+          <label>
+            <input type="radio" name="beendigung"
+              value="kuendigung" required>
+            Durch schriftliche Kündigung
+          </label>
+
+          <label>
+            <input type="radio" name="beendigung"
+              value="schulabgang">
+            Automatisch, wenn das Kind des Mitglieds
+            die Grundschule am Wildfang dauerhaft
+            nicht mehr besucht.
+          </label>
+        </fieldset>
+
+        <h3>5. Erklärungen</h3>
+<p>
+  <a href="Satzung%20des%20F%C3%B6rdervereins%20der%20Grundschule%20am%20Wildfang.pdf"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="color:#6bd3a1;font-weight:bold;">
+    📄 Vereinssatzung ansehen
+  </a>
+</p>
+        <label>
+          <input type="checkbox" required>
+          Ich habe die Vereinssatzung gelesen
+          und erkenne sie an.
+        </label>
+<p style="color:#ffb16b;font-size:13px;">
+  Datenschutzhinweise:
+  PDF befindet sich noch in der Prüfung.
+</p>
+        <label>
+          <input type="checkbox" disabled>
+          Ich habe die Datenschutzhinweise
+          zur Kenntnis genommen.
+        </label>
+
+        <p class="notice">
+  Testversion: Die Vereinssatzung ist verlinkt.
+  Die Datenschutzhinweise befinden sich noch
+  in der Prüfung. Der Datenschutz-Link wird
+  erst nach Freigabe der PDF-Datei aktiviert.
+  Es werden keine Anträge übermittelt.
+</p>
+
+        <button class="primary" type="submit">
+          Mitgliedsantrag prüfen (Demo)
+        </button>
+
+      </form>
+    </div>
+
+    <div id="feedback" aria-live="polite"></div>
+  `;
+}
+  if (page === "help") {
+    content.innerHTML = `
+      <h2>Helfer werden</h2>
+
+      <p>
+        Unterstützen Sie unsere Veranstaltungen
+        und Aktionen.
+      </p>
+
+      ${demoNotice}
+
+      <div class="card orange">
+        <form id="demoForm">
+
+          <label>
+            Veranstaltung
+            <select>
+              <option>Kleider- und Spielzeugbasar</option>
+              <option>Schulfest</option>
+              <option>Allgemeine Unterstützung</option>
+            </select>
+          </label>
+
+          <label>
+            Vor- und Nachname
+            <input
+              type="text"
+              required
+              maxlength="100"
+              placeholder="Vor- und Nachname"
+            >
+          </label>
+
+          <button class="primary" type="submit">
+            Als Helfer vormerken (Demo)
+          </button>
+
+        </form>
+      </div>
+
+      <div id="feedback" aria-live="polite"></div>
+    `;
+  }
+
+  if (page === "board") {
+    if (!boardDemoOpen) {
+      content.innerHTML = `
+        <h2>Vorstandsbereich</h2>
+
+        ${demoNotice}
+
+        <div class="card">
+          <h3>Verwaltung</h3>
+
+          <p>
+            Hier entsteht später der geschützte
+            Verwaltungsbereich des Fördervereins.
+          </p>
+
+          <button class="primary" data-action="login">
+            Demo-Vorstandsbereich öffnen
+          </button>
+        </div>
+      `;
+    } else {
+      content.innerHTML = `
+        <h2>Vorstands-Dashboard</h2>
+
+        ${demoNotice}
+
+        <div class="card">
+          <h3>Willkommen im Vorstandsbereich</h3>
+          <p>
+            Zentrale Übersicht zur Verwaltung
+            unseres Fördervereins.
+          </p>
+          <p style="color:#ffb16b;font-size:12px;">
+            DEMO: Alle Zahlen sind Beispieldaten.
+            Es werden keine Mitgliederdaten geladen.
+          </p>
+        </div>
+
+        <h3>Vereinsübersicht</h3>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Mitglieder</h3>
+            <div class="stat">96</div>
+            <small>Beispielwert</small>
+          </div>
+
+          <div class="card orange">
+            <h3>Neue Anträge</h3>
+            <div class="stat">3</div>
+            <small>Beispielwert</small>
+          </div>
+
+          <div class="card">
+            <h3>Offene Beiträge</h3>
+            <div class="stat">4</div>
+            <small>Beispielwert</small>
+          </div>
+
+          <div class="card orange">
+            <h3>Offene Aufgaben</h3>
+            <div class="stat">5</div>
+            <small>Beispielwert</small>
+          </div>
+        </div>
+
+        <h3>Verwaltung</h3>
+
+        <div class="card">
+          <h3>Mitgliedsanträge</h3>
+          <p>
+            Neue Mitgliedsanträge prüfen,
+            genehmigen oder ablehnen.
+          </p>
+          <button class="primary"
+                  data-action="applications">
+            Anträge verwalten
+          </button>
+          <div id="antragsverwaltung" hidden
+     style="margin-top:16px;">
+
+  <h3>Mitgliedsanträge (Demo)</h3>
+
+  <p class="notice">
+    Alle angezeigten Anträge sind erfundene
+    Beispieldaten. Es werden keine echten
+    Mitgliederdaten verarbeitet.
+  </p>
+
+  <div id="antragsliste"></div>
+
+</div>
+        </div>
+
+        <div class="card orange">
+          <h3>Mitgliederverwaltung</h3>
+          <p>
+            Mitgliederdaten, Eintrittsdatum,
+            Austrittsdatum und Beitragsstatus.
+          </p>
+          <button class="secondary"
+                  data-action="members">
+            Mitglieder verwalten
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>Beitragsverwaltung</h3>
+          <p>
+            Jahresbeiträge, Zahlungseingänge
+            und offene Beiträge verwalten.
+          </p>
+          <button class="primary"
+                  data-action="fees">
+            Beiträge verwalten
+          </button>
+        </div>
+
+        <div class="card orange">
+          <h3>Veranstaltungen und Helfer</h3>
+          <p>
+            Veranstaltungen organisieren,
+            Helferlisten und Aufgaben verwalten.
+          </p>
+          <button class="secondary"
+                  data-action="boardEvents">
+            Veranstaltungen verwalten
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>Excel-Export</h3>
+          <p>
+            Mitgliederdaten später für die
+            Vereinsverwaltung exportieren.
+          </p>
+          <button class="primary"
+                  data-action="export">
+            Excel-Export
+          </button>
+        </div>
+
+        <div class="card orange">
+          <h3>Sicherheit</h3>
+          <p>
+            Die echte Anmeldung und geschützte
+            Datenverwaltung werden eingerichtet,
+            sobald die technische Lösung feststeht.
+          </p>
+          <p style="color:#ffb16b;font-size:12px;">
+            Dieser Demo-Bereich ist nicht
+            durch eine Anmeldung geschützt.
+          </p>
+        </div>
+
+        <button class="primary"
+                data-action="logout">
+          Demo verlassen
+        </button>
+
+        <div id="feedback" aria-live="polite"></div>
+      `;
+    }
+  }
+}
+const demoAntraege = [
+  {
+    id: 1,
+    name: "Max Mustermann",
+    beitrag: 6,
+    zahlung: "Überweisung",
+    status: "Offen"
+  },
+  {
+    id: 2,
+    name: "Erika Beispiel",
+    beitrag: 12,
+    zahlung: "SEPA-Lastschrift",
+    status: "In Prüfung"
+  },
+  {
+    id: 3,
+    name: "Alex Muster",
+    beitrag: 24,
+    zahlung: "Überweisung",
+    status: "Genehmigt"
+  }
+];
+function zeigeDemoAntraege() {
+  const liste = document.getElementById("antragsliste");
+  if (!liste) return;
+
+  liste.replaceChildren();
+
+  const farben = {
+    "Offen": "#ffb16b",
+    "In Prüfung": "#f4d35e",
+    "Genehmigt": "#6bd3a1",
+    "Abgelehnt": "#ff7777"
+  };
+
+  for (const antrag of demoAntraege) {
+    const karte = document.createElement("div");
+    karte.className = "card";
+    karte.style.marginTop = "12px";
+
+    const name = document.createElement("h4");
+    name.textContent = antrag.name;
+
+    const beitrag = document.createElement("p");
+    beitrag.textContent =
+      "Jahresbeitrag: " + antrag.beitrag.toFixed(2) + " €";
+
+    const zahlung = document.createElement("p");
+    zahlung.textContent = "Zahlungsart: " + antrag.zahlung;
+
+    const statusText = document.createElement("p");
+    statusText.textContent = "Bearbeitungsstatus:";
+    statusText.style.fontWeight = "bold";
+
+    const auswahl = document.createElement("select");
+    auswahl.setAttribute(
+      "aria-label",
+      "Bearbeitungsstatus für " + antrag.name
+    );
+
+    const statusWerte = [
+      "Offen",
+      "In Prüfung",
+      "Genehmigt",
+      "Abgelehnt"
+    ];
+
+    for (const status of statusWerte) {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      auswahl.appendChild(option);
+    }
+
+    auswahl.value = antrag.status;
+    auswahl.style.borderColor = farben[antrag.status];
+
+    auswahl.addEventListener("change", () => {
+      antrag.status = auswahl.value;
+      auswahl.style.borderColor = farben[antrag.status];
+    });
+
+    karte.append(
+      name,
+      beitrag,
+      zahlung,
+      statusText,
+      auswahl
+    );
+
+    liste.appendChild(karte);
+  }
+}
+  
+  app.addEventListener("click", async function(event) {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  if (button.dataset.page) {
+    showPage(button.dataset.page);
+    return;
+  }
+
+  const action = button.dataset.action;
+
+  
+if (action === "login") {
+  const email = prompt("E-Mail-Adresse des Vorstandsmitglieds:");
+    if (!email) return;
+
+    const passwort = prompt("Passwort:");
+
+    if (!passwort) return;
+
+    const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+    email: email.trim(),
+            password: passwort
+        });
+
+    if (error) {
+        alert("Anmeldung fehlgeschlagen: " + error.message);
+        return;
+    }
+
+    alert("Anmeldung erfolgreich!");
+
+    boardDemoOpen = true;
+
+    showPage("board");
+    return;
+}
+
+ if (action === "logout") {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Abmeldung fehlgeschlagen: " + error.message);
+        return;
+    }
+
+    boardDemoOpen = false;
+    showPage("board");
+    return;
+}
+    if (action === "applications") {
+      const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+if (userError || !user) {
+    alert("Bitte melde dich zuerst als Vorstandsmitglied an.");
+    return;
+}
+      const { data: darfVerwalten, error: rollenFehler } =
+    await supabaseClient.rpc("darf_antraege_verwalten");
+
+if (rollenFehler) {
+    alert("Die Vorstandsberechtigung konnte nicht geprüft werden.");
+    console.error("Berechtigungsprüfung:", rollenFehler);
+    return;
+}
+
+if (darfVerwalten !== true) {
+    alert("Du hast keine Berechtigung, Mitgliedsanträge zu verwalten.");
+    return;
+}
+  const bereich = document.getElementById("antragsverwaltung");
+
+  if (bereich) {
+    bereich.hidden = !bereich.hidden;
+    bereich.style.display = bereich.hidden ? "none" : "block";
+if (!bereich.hidden) {
+    zeigeDemoAntraege();
+  }
+    
+    button.textContent = bereich.hidden
+      ? "Anträge verwalten"
+      : "Antragsübersicht schließen";
+  }
+
+  return;
+}
+
+  const messages = {
+  event: "Dies ist eine Beispielveranstaltung. Eine echte Anmeldung ist noch nicht möglich.",
+  applications: "Die Verwaltung der Mitgliedsanträge wird eingerichtet. Es werden noch keine echten Anträge gespeichert.",
+  members: "Die Mitgliederverwaltung ist noch nicht angebunden.",
+  fees: "Die Beitragsverwaltung ist noch nicht angebunden.",
+  boardEvents: "Die Verwaltung von Veranstaltungen und Helferlisten wird vorbereitet.",
+  export: "Der Excel-Export ist in dieser Testversion noch nicht verfügbar."
+};
+
+  if (Object.prototype.hasOwnProperty.call(messages, action)) {
+  let feedback = button.parentElement.querySelector(".demo-feedback");
+
+  if (!feedback) {
+    feedback = document.createElement("div");
+    feedback.className = "notice demo-feedback";
+    feedback.setAttribute("role", "status");
+    button.insertAdjacentElement("afterend", feedback);
+  }
+
+  feedback.textContent = messages[action];
+}
+});
+app.addEventListener("change", function(event) {
+  if (event.target.id !== "beitragAuswahl") return;
+
+  const feld = document.getElementById("eigenerBeitragFeld");
+  const eingabe = document.getElementById("eigenerBeitrag");
+
+  if (!feld || !eingabe) return;
+
+  const eigenerBetrag = event.target.value === "eigener";
+
+  feld.hidden = !eigenerBetrag;
+  feld.style.display = eigenerBetrag ? "block" : "none";
+
+  eingabe.required = eigenerBetrag;
+
+  if (!eigenerBetrag) {
+    eingabe.value = "";
+  }
+});
+app.addEventListener("submit", function(event) {
+  if (event.target.id !== "demoForm") return;
+
+  event.preventDefault();
+
+  const feedback = document.getElementById("feedback");
+
+  if (feedback) {
+    feedback.className = "notice";
+    feedback.textContent =
+      "Eingaben geprüft. Es wurde nichts gespeichert oder versendet.";
+  }
+
+  event.target.reset();
+});
+
+async function ladeSchulnachrichten() {
+  const bereich = document.getElementById("schulnachrichten");
+  if (!bereich) return;
+
+  try {
+    const antwort = await fetch("schulnachrichten.json", {
+      cache: "no-store"
+    });
+
+    if (!antwort.ok) {
+      throw new Error("Nachrichten konnten nicht geladen werden");
+    }
+
+    const daten = await antwort.json();
+
+    const ausschluss = [
+      "datenschutzerklärung",
+      "impressum",
+      "material- und bücherliste",
+      "materialliste",
+      "schulbuchliste",
+      "fragen oder anregungen",
+      "kontakt",
+      "beitrittserklärung"
+    ];
+
+    const veranstaltungsbegriffe = [
+      "veranstaltung", "basar", "schulfest",
+      "termin", "fasching", "fest", "konzert",
+      "sponsorenlauf", "einladung"
+    ];
+
+    const vereinsbegriffe = [
+      "förderverein", "spende", "sponsoren",
+      "mitglied", "helfer", "förderprojekt"
+    ];
+
+    const beitraege = (Array.isArray(daten.beitraege)
+      ? daten.beitraege
+      : [])
+      .filter(beitrag => {
+        const titel = String(beitrag.titel || "").toLowerCase();
+        return titel.trim() &&
+          !ausschluss.some(wort => titel.includes(wort));
+      })
+      .sort((a, b) => {
+        const da = Date.parse(a.datum) || 0;
+        const db = Date.parse(b.datum) || 0;
+        return db - da;
+      })
+      .slice(0, 30);
+
+    if (!bereich.isConnected) return;
+
+    bereich.replaceChildren();
+
+    if (!beitraege.length) {
+      bereich.textContent =
+        "Aktuell sind keine neuen Beiträge vorhanden.";
+      return;
+    }
+
+    for (const beitrag of beitraege) {
+      const artikel = document.createElement("article");
+      artikel.style.cssText =
+        "padding:14px 0;border-bottom:1px solid #52605a";
+
+      const suchtext = (
+        String(beitrag.titel || "") + " " +
+        String(beitrag.beschreibung || "")
+      ).toLowerCase();
+
+      let kategorie = "Schulneuigkeit";
+
+      if (vereinsbegriffe.some(w => suchtext.includes(w))) {
+        kategorie = "Förderverein";
+      } else if (
+        veranstaltungsbegriffe.some(w => suchtext.includes(w))
+      ) {
+        kategorie = "Veranstaltung";
+      }
+
+      const badge = document.createElement("span");
+      badge.textContent = kategorie;
+      badge.style.cssText =
+        "display:inline-block;padding:5px 9px;" +
+        "border-radius:6px;background:#176144;" +
+        "color:white;font-size:11px;font-weight:bold";
+
+      const titel = document.createElement("h4");
+      titel.textContent = beitrag.titel || "Schulnachricht";
+      titel.style.margin = "12px 0 6px";
+
+      const datum = document.createElement("p");
+      datum.style.cssText =
+        "font-size:12px;color:#c4d0c8;margin:4px 0 10px";
+
+      const zeit = new Date(beitrag.datum);
+
+      datum.textContent = !isNaN(zeit.getTime())
+        ? zeit.toLocaleDateString("de-DE")
+        : "Datum nicht verfügbar";
+
+      const temp = document.createElement("div");
+      temp.innerHTML = beitrag.beschreibung || "";
+
+      const beschreibung = document.createElement("p");
+      const kurztext = (temp.textContent || "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      beschreibung.textContent = kurztext.length > 180
+        ? kurztext.slice(0, 180).trimEnd() + "…"
+        : kurztext;
+
+      artikel.append(badge, titel, datum);
+
+      if (kurztext) {
+        artikel.appendChild(beschreibung);
+      }
+
+      try {
+        const ziel = new URL(beitrag.link);
+
+        if (ziel.protocol === "https:") {
+          const link = document.createElement("a");
+          link.href = ziel.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Weiterlesen →";
+          link.style.cssText =
+            "color:#6bd3a1;font-size:14px;font-weight:bold";
+
+          artikel.appendChild(link);
+        }
+      } catch (fehler) {
+        console.warn("Ungültiger Artikellink");
+      }
+
+      bereich.appendChild(artikel);
+    }
+const artikelListe = Array.from(
+  bereich.querySelectorAll("article")
+);
+
+artikelListe.forEach((artikel, index) => {
+  artikel.style.display = index < 3 ? "block" : "none";
+});
+
+if (artikelListe.length > 3) {
+  const schaltflaeche = document.createElement("button");
+
+  schaltflaeche.type = "button";
+  schaltflaeche.className = "primary";
+  schaltflaeche.textContent = "Alle Nachrichten anzeigen";
+  schaltflaeche.style.marginTop = "14px";
+
+  let alleAnzeigen = false;
+
+  schaltflaeche.addEventListener("click", () => {
+    alleAnzeigen = !alleAnzeigen;
+
+    artikelListe.forEach((artikel, index) => {
+      artikel.style.display =
+        alleAnzeigen || index < 3 ? "block" : "none";
+    });
+
+    schaltflaeche.textContent = alleAnzeigen
+      ? "Weniger anzeigen"
+      : "Alle Nachrichten anzeigen";
+  });
+
+  bereich.appendChild(schaltflaeche);
+}
+  } catch (fehler) {
+    if (bereich.isConnected) {
+      bereich.textContent =
+        "Die Schulnachrichten sind momentan nicht verfügbar.";
+    }
+    console.error(fehler);
+  }
+}
+  async function ladeVeranstaltungen() {
+  const bereich = document.getElementById("veranstaltungen");
+  if (!bereich) return;
+
+  try {
+    const antwort = await fetch("veranstaltungen.json", {
+      cache: "no-store"
+    });
+
+    if (!antwort.ok) {
+      throw new Error("Veranstaltungen konnten nicht geladen werden");
+    }
+
+    const daten = await antwort.json();
+
+    const beitraege = Array.isArray(daten.veranstaltungen)
+  ? daten.veranstaltungen
+  : [];
+const heute = new Date();
+heute.setHours(0, 0, 0, 0);
+
+const kommendeTermine = [];
+const vergangeneTermine = [];
+const termineOhneDatum = [];
+
+for (const beitrag of beitraege) {
+  if (!beitrag.datum) {
+    termineOhneDatum.push(beitrag);
+    continue;
+  }
+
+  const datum = new Date(beitrag.datum + "T00:00:00");
+
+  if (isNaN(datum.getTime())) {
+    termineOhneDatum.push(beitrag);
+  } else if (datum >= heute) {
+    kommendeTermine.push(beitrag);
+  } else {
+    vergangeneTermine.push(beitrag);
+  }
+}
+
+kommendeTermine.sort((a, b) =>
+  a.datum.localeCompare(b.datum)
+);
+
+vergangeneTermine.sort((a, b) =>
+  b.datum.localeCompare(a.datum)
+);
+    
+    if (!bereich.isConnected) return;
+
+    bereich.replaceChildren();
+
+    if (!beitraege.length) {
+      bereich.textContent =
+        "Aktuell sind keine Veranstaltungen veröffentlicht.";
+      return;
+    }
+
+    for (const beitrag of beitraege) {
+      const karte = document.createElement("div");
+      karte.className = "card";
+
+      const titel = document.createElement("h3");
+      titel.textContent = beitrag.titel || "Veranstaltung";
+
+      
+
+      const datum = document.createElement("p");
+
+datum.textContent = "📅 " + (
+  beitrag.datumsangabe ||
+  (beitrag.datum
+    ? new Date(beitrag.datum).toLocaleDateString("de-DE")
+    : "Datum noch nicht bekannt")
+);
+
+const uhrzeit = document.createElement("p");
+uhrzeit.textContent = "🕒 " +
+  (beitrag.uhrzeit || "Uhrzeit noch nicht bekannt");
+
+const ort = document.createElement("p");
+ort.textContent = "📍 " +
+  (beitrag.ort || "Veranstaltungsort noch nicht angegeben");
+
+karte.append(titel, datum, uhrzeit, ort);
+
+
+      try {
+        const ziel = new URL(beitrag.link);
+
+        if (ziel.protocol === "https:") {
+          const link = document.createElement("a");
+          link.href = ziel.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Weitere Informationen →";
+          link.style.color = "#6bd3a1";
+
+          karte.appendChild(link);
+        }
+      } catch (fehler) {
+        console.warn("Ungültiger Veranstaltungslink");
+      }
+
+      beitrag.karte = karte;
+    }
+const gruppen = [
+  ["Kommende Veranstaltungen", kommendeTermine],
+  ["Termine ohne genaues Datum", termineOhneDatum]
+];
+
+for (const [ueberschrift, termine] of gruppen) {
+  if (!termine.length) continue;
+
+  const titel = document.createElement("h3");
+  titel.textContent = ueberschrift;
+  titel.style.marginTop = "20px";
+  bereich.appendChild(titel);
+
+  for (const termin of termine) {
+    bereich.appendChild(termin.karte);
+  }
+}
+
+if (vergangeneTermine.length) {
+  const details = document.createElement("details");
+
+  const zusammenfassung = document.createElement("summary");
+  zusammenfassung.textContent =
+    "Vergangene Veranstaltungen anzeigen";
+
+  zusammenfassung.style.cssText =
+    "cursor:pointer;color:#6bd3a1;padding:15px 0;font-weight:bold";
+
+  details.appendChild(zusammenfassung);
+
+  for (const termin of vergangeneTermine) {
+    details.appendChild(termin.karte);
+  }
+
+  bereich.appendChild(details);
+}
+
+  } catch (fehler) {
+    if (bereich.isConnected) {
+      bereich.textContent =
+        "Veranstaltungen sind momentan nicht verfügbar.";
+    }
+    console.error(fehler);
+  }
+}
+  showPage("home");
+  ladeSchulnachrichten();
+  
+</script>
+
+</body>
+</html>
