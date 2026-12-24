@@ -315,7 +315,14 @@ const supabaseClient = window.supabase.createClient(
 
 let currentPage = "home";
 let boardDemoOpen = false;
-
+  let passwortWiederherstellungAktiv = false;
+  
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY" && session) {
+        passwortWiederherstellungAktiv = true;
+        showPage("password-reset");
+    }
+});
 const demoNotice = `
   <div class="notice">
     Dies ist eine Testversion.
@@ -333,7 +340,39 @@ function showPage(page) {
       button.dataset.page === page
     );
   });
+if (page === "password-reset") {
+    content.innerHTML = `
+        <div class="card">
+            <h2>Neues Passwort festlegen</h2>
+            <p>Bitte vergib ein neues Passwort für deinen Vorstandszugang.</p>
 
+            <form id="passwort-reset-form">
+                <label for="neues-passwort">Neues Passwort</label>
+                <input
+                    id="neues-passwort"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="12"
+                    required
+                >
+
+                <label for="passwort-wiederholen">Passwort wiederholen</label>
+                <input
+                    id="passwort-wiederholen"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="12"
+                    required
+                >
+
+                <button class="primary" type="submit">
+                    Neues Passwort speichern
+                </button>
+            </form>
+        </div>
+    `;
+    return;
+}
   if (page === "home") {
     content.innerHTML = `
       <div class="hero">
@@ -628,9 +667,37 @@ function showPage(page) {
             Verwaltungsbereich des Fördervereins.
           </p>
 
-          <button class="primary" data-action="login">
-            Demo-Vorstandsbereich öffnen
-          </button>
+          <form id="vorstand-login" autocomplete="on">
+  <label for="vorstand-email">E-Mail-Adresse</label>
+  <input
+    id="vorstand-email"
+    type="email"
+    autocomplete="username"
+    placeholder="E-Mail-Adresse eingeben"
+    required
+  >
+
+  <label for="vorstand-passwort">Passwort</label>
+  <input
+    id="vorstand-passwort"
+    type="password"
+    autocomplete="current-password"
+    placeholder="Passwort eingeben"
+    required
+  >
+
+  <button class="primary" type="submit">
+    Anmelden
+  </button>
+
+  <button
+    type="button"
+    data-action="passwort-vergessen"
+    class="secondary"
+  >
+    Passwort vergessen?
+  </button>
+</form>
         </div>
       `;
     } else {
@@ -872,7 +939,75 @@ function zeigeDemoAntraege() {
     liste.appendChild(karte);
   }
 }
-  
+  app.addEventListener("submit", function(event) {
+    if (event.target.id !== "vorstand-login") return;
+
+    event.preventDefault();
+
+    const formular = event.target;
+
+    const email = formular.querySelector("#vorstand-email");
+    const passwort = formular.querySelector("#vorstand-passwort");
+
+    if (!email || !passwort) return;
+
+    const anmelden = document.createElement("button");
+    anmelden.dataset.action = "login";
+
+    app.appendChild(anmelden);
+    anmelden.click();
+    anmelden.remove();
+    });
+
+    app.addEventListener("submit", async function(event) {
+    if (event.target.id !== "passwort-reset-form") return;
+
+    event.preventDefault();
+
+    const passwort = document.getElementById("neues-passwort")?.value;
+    const wiederholung = document.getElementById("passwort-wiederholen")?.value;
+
+    if (!passwort || passwort.length < 12) {
+        alert("Das Passwort muss mindestens 12 Zeichen lang sein.");
+        return;
+    }
+
+    if (passwort !== wiederholung) {
+        alert("Die Passwörter stimmen nicht überein.");
+        return;
+    }
+
+    if (!passwortWiederherstellungAktiv) {
+        alert("Bitte öffne zuerst einen gültigen Link zur Passwortzurücksetzung.");
+        return;
+    }
+const { data: { user }, error: sitzungsFehler } =
+    await supabaseClient.auth.getUser();
+
+if (sitzungsFehler || !user) {
+    alert("Dein Wiederherstellungslink ist ungültig oder abgelaufen.");
+    return;
+}
+    const { error } = await supabaseClient.auth.updateUser({
+        password: passwort
+    });
+
+    if (error) {
+        alert("Das Passwort konnte nicht geändert werden.");
+        console.error("Passwortänderung:", error);
+        return;
+    }
+
+    passwortWiederherstellungAktiv = false;
+
+    alert("Dein Passwort wurde erfolgreich geändert.");
+
+    await supabaseClient.auth.signOut();
+
+    boardDemoOpen = false;
+    showPage("board");
+    });
+    
   app.addEventListener("click", async function(event) {
   const button = event.target.closest("button");
 
@@ -887,12 +1022,13 @@ function zeigeDemoAntraege() {
 
   
 if (action === "login") {
-  const email = prompt("E-Mail-Adresse des Vorstandsmitglieds:");
-    if (!email) return;
+const email = document.getElementById("vorstand-email")?.value.trim();
+const passwort = document.getElementById("vorstand-passwort")?.value;
 
-    const passwort = prompt("Passwort:");
-
-    if (!passwort) return;
+if (!email || !passwort) {
+    alert("Bitte E-Mail-Adresse und Passwort eingeben.");
+    return;
+}
 
     const { data, error } =
         await supabaseClient.auth.signInWithPassword({
@@ -923,6 +1059,30 @@ if (action === "login") {
 
     boardDemoOpen = false;
     showPage("board");
+    return;
+}
+    if (action === "passwort-vergessen") {
+    const email = document.getElementById("vorstand-email")?.value.trim();
+
+    if (!email) {
+        alert("Bitte gib zuerst deine E-Mail-Adresse ein.");
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+            redirectTo: "https://foerderverein-wildfang.github.io/fv-gsaw-test/"
+        }
+    );
+
+    if (error) {
+        alert("Die Anfrage konnte nicht verarbeitet werden. Bitte versuche es später erneut.");
+        console.error("Passwortzurücksetzung:", error);
+        return;
+    }
+
+    alert("Falls für diese E-Mail-Adresse ein Konto besteht, erhältst du einen Link zum Zurücksetzen des Passworts.");
     return;
 }
     if (action === "applications") {
@@ -1355,7 +1515,9 @@ if (vergangeneTermine.length) {
     console.error(fehler);
   }
 }
-  showPage("home");
+  if (!passwortWiederherstellungAktiv) {
+    showPage("home");
+}
   ladeSchulnachrichten();
   
 </script>
