@@ -1154,11 +1154,39 @@ if (darfVerwalten !== true) {
         return;
     }
 
-    alert(
-        "Supabase-Abfrage erfolgreich. Gefundene Anträge: " +
-        antraege.length
-    );
+    bereich.replaceChildren();
 
+const titel = document.createElement("h3");
+titel.textContent = "Mitgliedsanträge aus Supabase";
+bereich.appendChild(titel);
+
+if (antraege.length === 0) {
+    const hinweis = document.createElement("p");
+    hinweis.textContent = "Keine Mitgliedsanträge vorhanden.";
+    bereich.appendChild(hinweis);
+}
+
+antraege.forEach(antrag => {
+    const karte = document.createElement("div");
+    karte.className = "card";
+
+    const name = document.createElement("h4");
+    name.textContent =
+        `${antrag.vorname || ""} ${antrag.nachname || ""}`.trim();
+
+    const beitrag = document.createElement("p");
+    beitrag.textContent =
+        `Jahresbeitrag: ${Number(antrag.jahresbeitrag).toFixed(2)} €`;
+
+    const zahlung = document.createElement("p");
+    zahlung.textContent = `Zahlungsart: ${antrag.zahlungsart || "Keine Angabe"}`;
+
+    const status = document.createElement("p");
+    status.textContent = `Status: ${antrag.status || "Offen"}`;
+
+    karte.append(name, beitrag, zahlung, status);
+    bereich.appendChild(karte);
+});
     bereich.hidden = false;
     bereich.style.display = "block";
     button.textContent = "Antragsübersicht schließen";
