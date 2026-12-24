@@ -1154,16 +1154,21 @@ if (darfVerwalten !== true) {
         return;
     }
 
-    bereich.replaceChildren();
+    const liste = document.getElementById("antragsliste");
+if (!liste) {
+    console.error("Antragsliste nicht gefunden.");
+    return;
+}
+liste.replaceChildren();
 
 const titel = document.createElement("h3");
 titel.textContent = "Mitgliedsanträge aus Supabase";
-bereich.appendChild(titel);
+liste.appendChild(titel);
 
 if (antraege.length === 0) {
     const hinweis = document.createElement("p");
     hinweis.textContent = "Keine Mitgliedsanträge vorhanden.";
-    bereich.appendChild(hinweis);
+    liste.appendChild(hinweis);
 }
 
 antraege.forEach(antrag => {
@@ -1185,7 +1190,7 @@ antraege.forEach(antrag => {
     status.textContent = `Status: ${antrag.status || "Offen"}`;
 
     karte.append(name, beitrag, zahlung, status);
-    bereich.appendChild(karte);
+   liste.appendChild(karte);
 });
     bereich.hidden = false;
     bereich.style.display = "block";
