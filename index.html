@@ -1186,9 +1186,101 @@ antraege.forEach(antrag => {
     const zahlung = document.createElement("p");
     zahlung.textContent = `Zahlungsart: ${antrag.zahlungsart || "Keine Angabe"}`;
 
-    const status = document.createElement("p");
-    status.textContent = `Status: ${antrag.status || "Offen"}`;
+    const status = document.createElement("div");
 
+const statusLabel = document.createElement("label");
+statusLabel.textContent = "Bearbeitungsstatus";
+
+const statusAuswahl = document.createElement("select");
+
+const statusWerte = [
+    "Offen",
+    "In Prüfung",
+    "Genehmigt",
+    "Abgelehnt"
+];
+
+statusWerte.forEach(wert => {
+    const option = document.createElement("option");
+    option.value = wert;
+    option.textContent = wert;
+    statusAuswahl.appendChild(option);
+});
+
+statusAuswahl.value = antrag.status || "Offen";
+statusAuswahl.disabled = true;
+
+status.append(statusLabel, statusAuswahl);
+const statusSpeichern = document.createElement("button");
+statusSpeichern.type = "button";
+statusSpeichern.className = "primary";
+statusSpeichern.textContent = "Status speichern";
+statusSpeichern.disabled = true;
+
+status.appendChild(statusSpeichern);
+  statusAuswahl.disabled = false;
+statusSpeichern.disabled = false;
+
+statusSpeichern.addEventListener("click", async function() {
+
+    const neuerStatus = statusAuswahl.value;
+
+    if (neuerStatus === antrag.status) {
+        alert("Der Status wurde nicht verändert.");
+        return;
+    }
+
+    statusSpeichern.disabled = true;
+    statusSpeichern.textContent = "Speichert...";
+
+    try {
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+            alert("Bitte melde dich erneut an.");
+            return;
+        }
+
+        const { data: erlaubt, error: rollenFehler } =
+            await supabaseClient.rpc("darf_antraege_verwalten");
+
+        if (rollenFehler || erlaubt !== true) {
+            alert("Du hast keine Berechtigung, Anträge zu bearbeiten.");
+            return;
+        }
+
+        const { data, error } = await supabaseClient
+            .from("mitgliedsantraege")
+            .update({ status: neuerStatus })
+            .eq("id", antrag.id)
+            .eq("status", antrag.status)
+            .select("id, status");
+
+        if (error) {
+            console.error("Statusänderung:", error);
+            alert("Der Status konnte nicht gespeichert werden.");
+            return;
+        }
+
+        if (!data || data.length !== 1) {
+            alert("Der Antrag wurde nicht geändert. Bitte lade die Übersicht neu.");
+            return;
+        }
+
+        antrag.status = data[0].status;
+
+        alert("Der neue Status wurde erfolgreich gespeichert.");
+
+    } catch (fehler) {
+        console.error("Speicherfehler:", fehler);
+        alert("Beim Speichern ist ein Fehler aufgetreten.");
+
+    } finally {
+        statusSpeichern.disabled = false;
+        statusSpeichern.textContent = "Status speichern";
+    }
+});
     karte.append(name, beitrag, zahlung, status);
    liste.appendChild(karte);
 });
