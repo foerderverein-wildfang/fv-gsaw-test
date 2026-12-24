@@ -320,7 +320,27 @@ let boardDemoOpen = false;
 supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY" && session) {
         passwortWiederherstellungAktiv = true;
+        boardDemoOpen = false;
         showPage("password-reset");
+        return;
+    }
+
+    if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
+        if (!passwortWiederherstellungAktiv) {
+            boardDemoOpen = !!session?.user;
+
+            if (currentPage === "board") {
+                showPage("board");
+            }
+        }
+    }
+
+    if (event === "SIGNED_OUT") {
+        boardDemoOpen = false;
+
+        if (currentPage === "board") {
+            showPage("board");
+        }
     }
 });
 const demoNotice = `
