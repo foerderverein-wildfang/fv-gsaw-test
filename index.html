@@ -1135,16 +1135,34 @@ if (darfVerwalten !== true) {
   const bereich = document.getElementById("antragsverwaltung");
 
   if (bereich) {
-    bereich.hidden = !bereich.hidden;
-    bereich.style.display = bereich.hidden ? "none" : "block";
-if (!bereich.hidden) {
-    zeigeDemoAntraege();
-  }
-    
-    button.textContent = bereich.hidden
-      ? "Anträge verwalten"
-      : "Antragsübersicht schließen";
-  }
+
+    if (!bereich.hidden) {
+        bereich.hidden = true;
+        bereich.style.display = "none";
+        button.textContent = "Anträge verwalten";
+        return;
+    }
+
+    const { data: antraege, error: ladeFehler } =
+        await supabaseClient
+            .from("mitgliedsantraege")
+            .select("id, vorname, nachname, email, jahresbeitrag, zahlungsart, status");
+
+    if (ladeFehler) {
+        alert("Mitgliedsanträge konnten nicht geladen werden.");
+        console.error("Supabase-Lesefehler:", ladeFehler);
+        return;
+    }
+
+    alert(
+        "Supabase-Abfrage erfolgreich. Gefundene Anträge: " +
+        antraege.length
+    );
+
+    bereich.hidden = false;
+    bereich.style.display = "block";
+    button.textContent = "Antragsübersicht schließen";
+}
 
   return;
 }
