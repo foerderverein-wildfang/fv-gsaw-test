@@ -623,6 +623,338 @@ if (page === "password-reset") {
         📄 Datenschutzerklärung als PDF öffnen
     </a>
 </p>
+<details class="notice">
+    <summary style="cursor:pointer;font-weight:bold;">
+        Datenschutzerklärung direkt lesen
+    </summary>
+
+    <div style="font-size:14px;line-height:1.7;">
+
+<h3>Datenschutzerklärung</h3>
+
+<p>
+<strong>Förderverein der Grundschule am Wildfang e. V.</strong><br>
+Stand: 25. Dezember 2026
+</p>
+
+<p>
+<strong>Hinweis zur Freigabe:</strong>
+Vom Verein inhaltlich zur weiteren Verwendung
+freigegebener Entwurf. Offene Vertrags-,
+Dienstleister- und Aufbewahrungsfragen sind vor
+der produktiven Verarbeitung echter Anträge
+zu klären. Die Test-App speichert derzeit
+keine eingereichten Mitgliedsanträge.
+</p>
+
+<h4>1. Verantwortlicher und Kontakt</h4>
+
+<p>
+Förderverein der Grundschule am Wildfang e. V.<br>
+Lindenallee 2<br>
+31028 Gronau (Leine)<br>
+E-Mail und Datenschutzkontakt:
+foerderverein@gsaw-gronau.de
+</p>
+
+<p>
+Vertreten durch den vertretungsberechtigten
+Vorstand gemäß § 26 BGB.
+Ein Datenschutzbeauftragter ist nach
+Vereinsangaben nicht bestellt; eine etwaige
+Bestellpflicht bleibt zu prüfen.
+</p>
+
+<h4>2. Zwecke und Rechtsgrundlagen</h4>
+
+<p>
+Wir verarbeiten personenbezogene Daten zur
+Prüfung von Beitrittsanträgen, Verwaltung der
+Mitgliedschaft, Beitragsabwicklung,
+Kommunikation und Erfüllung der
+satzungsgemäßen Aufgaben.
+</p>
+
+<p>
+Rechtsgrundlagen sind insbesondere
+Art. 6 Abs. 1 Buchst. b DSGVO
+(Anbahnung und Durchführung der Mitgliedschaft),
+Buchst. c (gesetzliche Pflichten) und
+Buchst. f (Sicherheit und ordnungsgemäßer Betrieb).
+Soweit eine gesonderte Einwilligung erforderlich
+ist, wird sie getrennt eingeholt.
+</p>
+
+<h4>3. Mitgliedsanträge und Mitgliederdaten</h4>
+
+<p>
+Im Rahmen eines Mitgliedsantrags verarbeiten
+wir gegebenenfalls Vor- und Nachname,
+Anschrift, E-Mail-Adresse, freiwillige
+Telefonnummer, gewählten Jahresbeitrag
+(mindestens 6 Euro), Zahlungsart, Angaben
+zur Beendigung der Mitgliedschaft,
+Antragsdatum und Bearbeitungsstatus.
+</p>
+
+<p>
+Erforderliche Felder sind im Formular
+gekennzeichnet. Ohne diese Angaben kann
+der Antrag gegebenenfalls nicht bearbeitet werden.
+</p>
+
+<p>
+Die Mitgliedschaft kann nach der Vereinssatzung
+und den vereinbarten Regelungen unter anderem
+beim dauerhaften Schulabgang des Kindes enden.
+Die Bearbeitung von Anträgen erfolgt durch
+berechtigte Vorstandsmitglieder; eine
+ausschließlich automatisierte Aufnahmeentscheidung
+ist nicht vorgesehen.
+</p>
+
+<h4>4. Beitragszahlung und SEPA</h4>
+
+<p>
+Für Überweisungen und gegebenenfalls
+SEPA-Basislastschriften verarbeiten wir die
+zur Zahlungsabwicklung erforderlichen Angaben.
+</p>
+
+<p>
+Bei späterer Aktivierung der SEPA-Funktion
+können Kontoinhaber, IBAN, Mandatsreferenz,
+Datum und Nachweis der Mandatserteilung
+verarbeitet und erforderlichenfalls an
+Kreditinstitute übermittelt werden.
+</p>
+
+<p>
+Die digitale Erfassung und Speicherung von IBAN
+sowie elektronische SEPA-Mandate sind in der
+Test-App derzeit nicht aktiviert.
+Gläubiger-ID und Mandatsverfahren werden
+noch geklärt.
+</p>
+
+<h4>5. Bestehende Mitgliederverwaltung mit Excel</h4>
+
+<p>
+Mitgliederdaten werden derzeit zusätzlich in
+Microsoft-Excel-Listen auf einem privaten,
+mit Windows-Passwort geschützten Computer
+verwaltet.
+</p>
+
+<p>
+Die Festplatte ist nach aktuellem Kenntnisstand
+nicht verschlüsselt. Der Zugriff ist auf
+berechtigte Personen zu begrenzen;
+weitere Schutzmaßnahmen und sichere Backups
+sind organisatorisch zu prüfen.
+</p>
+
+<h4>6. Supabase und geschützter Vorstandsbereich</h4>
+
+<p>
+Für Datenbank, Authentifizierung,
+Sitzungsverwaltung und Edge Functions
+nutzen wir Supabase.
+</p>
+
+<p>
+Hierbei können Antrags- und Mitgliederdaten,
+E-Mail-Adressen von Vorstandsmitgliedern,
+Rollen, Authentifizierungsdaten und technische
+Protokolldaten verarbeitet werden.
+</p>
+
+<p>
+Die primäre Datenbank und Authentifizierung
+befinden sich in der Projektregion
+Central EU (Frankfurt, eu-central-1).
+</p>
+
+<p>
+Dies schließt weitere Verarbeitungen durch
+Unterauftragnehmer, Logs, Backups oder
+Edge Functions außerhalb dieser Region
+nicht aus. Der konkrete Auftragsverarbeitungsvertrag
+und internationale Übermittlungen sind noch
+abschließend zu dokumentieren.
+</p>
+
+<p>
+Der Vorstandsbereich ist durch Supabase Auth
+und rollenabhängige Datenbankberechtigungen
+geschützt. Nur berechtigte Vorstandsmitglieder
+sollen auf Antragsdaten zugreifen können.
+</p>
+
+<h4>7. Cloudflare Turnstile</h4>
+
+<p>
+Zum Schutz des digitalen Formulars vor
+automatisierten und missbräuchlichen Anfragen
+verwenden wir Cloudflare Turnstile.
+</p>
+
+<p>
+Dabei können technische Signale wie IP-Adresse,
+Browser- und Gerätemerkmale,
+Verbindungsinformationen und Prüfergebnisse
+verarbeitet werden.
+</p>
+
+<p>
+Zweck ist die Abwehr von Spam und automatisierten
+Zugriffen; als Rechtsgrundlage kommt
+Art. 6 Abs. 1 Buchst. f DSGVO in Betracht.
+Weitere Angaben zu Datenübermittlungen und
+etwaigen Endgerätezugriffen sind vor
+produktiver Freigabe zu prüfen.
+</p>
+
+<h4>8. GitHub Pages und technische Zugriffsdaten</h4>
+
+<p>
+Die Webanwendung wird über GitHub Pages
+bereitgestellt.
+</p>
+
+<p>
+Beim Aufruf können technische Zugriffsdaten
+wie IP-Adresse, Zeitpunkt, Browserinformationen
+und angeforderte Ressourcen verarbeitet werden,
+um die Website auszuliefern und abzusichern.
+</p>
+
+<p>
+Rechtsgrundlage ist vorbehaltlich der
+abschließenden Einordnung
+Art. 6 Abs. 1 Buchst. f DSGVO.
+Details zu Empfängern und Drittlandübermittlungen
+sind anhand der tatsächlichen
+Hosting-Konfiguration zu prüfen.
+</p>
+
+<h4>9. Empfänger und Datenübermittlungen</h4>
+
+<p>
+Zugriff erhalten nur berechtigte
+Vorstandsmitglieder und, soweit erforderlich,
+eingesetzte Dienstleister (insbesondere
+Supabase, Cloudflare, GitHub) sowie Banken,
+Steuerberatung oder Behörden im Rahmen
+gesetzlicher Pflichten.
+</p>
+
+<p>
+Eine Weitergabe zu vereinsfremden Werbezwecken
+ist nicht vorgesehen.
+Auftragsverarbeitungsverträge und gegebenenfalls
+geeignete Garantien für Drittlandübermittlungen
+sind zu dokumentieren.
+</p>
+
+<h4>10. Speicherdauer und Löschung</h4>
+
+<p>
+Mitgliederdaten werden während der Mitgliedschaft
+gespeichert und anschließend gelöscht, sobald
+sie nicht mehr benötigt werden und keine
+gesetzlichen Aufbewahrungs- oder berechtigten
+Nachweispflichten entgegenstehen.
+</p>
+
+<p>
+Für abgelehnte oder zurückgezogene Anträge
+ist vorbehaltlich einer abschließenden Prüfung
+eine Löschung nach drei Monaten vorgesehen.
+</p>
+
+<p>
+Buchhaltungsunterlagen und SEPA-Mandate
+unterliegen gegebenenfalls gesonderten
+gesetzlichen beziehungsweise vertraglichen
+Fristen. Für technische Protokolle sind
+konkrete Löschfristen noch festzulegen.
+</p>
+
+<h4>11. Betroffenenrechte</h4>
+
+<p>
+Betroffene haben nach Maßgabe der DSGVO
+Rechte auf Auskunft (Art. 15),
+Berichtigung (Art. 16), Löschung (Art. 17),
+Einschränkung (Art. 18),
+Datenübertragbarkeit (Art. 20)
+sowie Widerspruch (Art. 21).
+</p>
+
+<p>
+Einwilligungen können mit Wirkung für die
+Zukunft widerrufen werden (Art. 7 Abs. 3).
+Anfragen bitte an
+foerderverein@gsaw-gronau.de richten.
+</p>
+
+<h4>12. Beschwerderecht</h4>
+
+<p>
+Betroffene können sich bei einer
+Datenschutzaufsichtsbehörde beschweren.
+Für einen Verein mit Sitz in Niedersachsen
+kommt insbesondere die Landesbeauftragte
+für den Datenschutz Niedersachsen in Betracht.
+Die konkreten Kontaktdaten werden vor
+Veröffentlichung ergänzt.
+</p>
+
+<h4>13. Änderungen und aktueller Testbetrieb</h4>
+
+<p>
+Wir passen diese Hinweise bei Änderungen
+unserer Dienste oder Verarbeitungen an.
+</p>
+
+<p>
+Der digitale Mitgliedsantrag ist derzeit
+eine Testfunktion: Die Edge Function prüft
+Eingaben und Turnstile-Tokens, speichert
+jedoch keine eingereichten Mitgliedsanträge.
+Echte Bankdaten sollen im Testbetrieb
+nicht eingegeben werden.
+</p>
+
+<p>
+Die produktive Einreichung wird erst nach
+Klärung der noch offenen Datenschutz-,
+Vertrags- und Sicherheitsfragen freigeschaltet.
+</p>
+
+<h4>Prüfpunkte vor Produktivbetrieb</h4>
+
+<p>
+Supabase-AVV und Unterauftragnehmer;
+Drittlandübermittlungen bei GitHub, Cloudflare
+und Supabase; konkrete Löschfristen und
+technische Schutzmaßnahmen; SEPA-Gläubiger-ID
+und Mandatsnachweis; Datenschutzinformation
+und Pflichtfeld im Antrag; rechtliche
+Schlussprüfung.
+</p>
+
+<p style="font-size:12px;">
+Quellenhinweise: DSGVO Art. 6, 13, 15–21, 28;
+Bayerisches Landesamt für Datenschutzaufsicht,
+Datenschutz im Verein; Supabase DPA und
+GDPR-Dokumentation; Cloudflare Turnstile
+Privacy Addendum; GitHub Privacy Statement.
+</p>
+
+</div>
+</details>
         <label>
           <input type="checkbox" disabled>
           Ich habe die Datenschutzhinweise
