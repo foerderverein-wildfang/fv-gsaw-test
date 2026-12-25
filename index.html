@@ -1399,20 +1399,91 @@ app.addEventListener("change", function(event) {
     eingabe.value = "";
   }
 });
-app.addEventListener("submit", function(event) {
-  if (event.target.id !== "demoForm") return;
+app.addEventListener("submit", async function(event) {
+    if (event.target.id !== "demoForm") return;
 
-  event.preventDefault();
+    event.preventDefault();
 
-  const feedback = document.getElementById("feedback");
+    const formular = event.target;
+    const feedback = document.getElementById("feedback");
 
-  if (feedback) {
-    feedback.className = "notice";
-    feedback.textContent =
-      "Eingaben geprüft. Es wurde nichts gespeichert oder versendet.";
-  }
+    const meldung = (text, fehler = false) => {
+        if (!feedback) return;
+        feedback.className = "notice";
+        feedback.textContent = text;
+        feedback.style.borderLeft = fehler
+            ? "4px solid #ef4444"
+            : "4px solid #22c55e";
+    };
 
-  event.target.reset();
+    const formData = new FormData(formular);
+
+    const auswahl = formData.get("beitragAuswahl");
+
+    const beitrag = auswahl === "eigener"
+        ? Number(formData.get("eigenerBeitrag"))
+        : Number(auswahl);
+
+    const token = formData.get("cf-turnstile-response");
+
+    if (!token || typeof token !== "string") {
+        meldung(
+            "Bitte zuerst die Sicherheitsprüfung abschließen.",
+            true
+        );
+        return;
+    }
+
+    if (!Number.isFinite(beitrag) || beitrag < 6) {
+        meldung("Der Jahresbeitrag muss mindestens 6 € betragen.", true);
+        return;
+    }
+
+    const daten = {
+        vorname: String(formData.get("vorname") || "").trim(),
+        nachname: String(formData.get("nachname") || "").trim(),
+        strasse: String(formData.get("strasse") || "").trim(),
+        plz: String(formData.get("plz") || "").trim(),
+        ort: String(formData.get("ort") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        jahresbeitrag: beitrag,
+        zahlungsart: formData.get("zahlung"),
+        turnstileToken: token
+    };
+
+    meldung("Testantrag wird geprüft ...");
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "mitgliedsantrag-einreichen",
+            { body: daten }
+        );
+
+        if (error) {
+            console.error("Antragsprüfung:", error);
+            meldung(
+                "Die Testprüfung konnte nicht abgeschlossen werden.",
+                true
+            );
+            return;
+        }
+
+        if (data?.validierung === "bestanden") {
+            meldung(
+                "Testantrag erfolgreich geprüft. Es wurden keine Daten gespeichert."
+            );
+        } else {
+            const fehlertext = Array.isArray(data?.fehler)
+                ? data.fehler.join(" ")
+                : data?.fehler || "Die Prüfung wurde nicht bestanden.";
+
+            meldung(fehlertext, true);
+        }
+
+    } catch (fehler) {
+        console.error("Antragsprüfung:", fehler);
+        meldung("Bei der Testprüfung ist ein Fehler aufgetreten.", true);
+    }
 });
 
 async function ladeSchulnachrichten() {
