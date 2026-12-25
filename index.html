@@ -1221,6 +1221,23 @@ statusSpeichern.textContent = "Status speichern";
 statusSpeichern.disabled = true;
 
 status.appendChild(statusSpeichern);
+  const statusMeldung = document.createElement("div");
+
+statusMeldung.setAttribute("role", "status");
+statusMeldung.setAttribute("aria-live", "polite");
+statusMeldung.className = "notice";
+statusMeldung.hidden = true;
+
+status.appendChild(statusMeldung);
+
+function zeigeStatusMeldung(text, typ = "info") {
+    statusMeldung.textContent = text;
+    statusMeldung.hidden = false;
+
+    statusMeldung.style.borderLeft = "4px solid " +
+        (typ === "erfolg" ? "#22c55e" :
+         typ === "fehler" ? "#ef4444" : "#f59e0b");
+}
   statusAuswahl.disabled = false;
 statusSpeichern.disabled = false;
 
@@ -1229,7 +1246,7 @@ statusSpeichern.addEventListener("click", async function() {
     const neuerStatus = statusAuswahl.value;
 
     if (neuerStatus === antrag.status) {
-        alert("Der Status wurde nicht verändert.");
+        zeigeStatusMeldung("Der Status wurde nicht verändert.", "info");
         return;
     }
 if (neuerStatus === "Genehmigt" || neuerStatus === "Abgelehnt") {
@@ -1254,7 +1271,7 @@ if (neuerStatus === "Genehmigt" || neuerStatus === "Abgelehnt") {
             await supabaseClient.auth.getUser();
 
         if (userError || !user) {
-            alert("Bitte melde dich erneut an.");
+            zeigeStatusMeldung("Bitte melde dich erneut an.", "fehler");
             return;
         }
 
@@ -1262,7 +1279,7 @@ if (neuerStatus === "Genehmigt" || neuerStatus === "Abgelehnt") {
             await supabaseClient.rpc("darf_antraege_verwalten");
 
         if (rollenFehler || erlaubt !== true) {
-            alert("Du hast keine Berechtigung, Anträge zu bearbeiten.");
+            zeigeStatusMeldung("Du hast keine Berechtigung, Anträge zu bearbeiten.", "fehler");
             return;
         }
 
@@ -1275,22 +1292,22 @@ if (neuerStatus === "Genehmigt" || neuerStatus === "Abgelehnt") {
 
         if (error) {
             console.error("Statusänderung:", error);
-            alert("Der Status konnte nicht gespeichert werden.");
+            zeigeStatusMeldung("Der Status konnte nicht gespeichert werden.", "fehler");
             return;
         }
 
         if (!data || data.length !== 1) {
-            alert("Der Antrag wurde nicht geändert. Bitte lade die Übersicht neu.");
+            zeigeStatusMeldung("Der Antrag wurde nicht geändert. Bitte lade die Übersicht neu.", "info");
             return;
         }
 
         antrag.status = data[0].status;
 
-        alert("Der neue Status wurde erfolgreich gespeichert.");
+        zeigeStatusMeldung("Der neue Status wurde erfolgreich gespeichert.", "erfolg");
 
     } catch (fehler) {
         console.error("Speicherfehler:", fehler);
-        alert("Beim Speichern ist ein Fehler aufgetreten.");
+        zeigeStatusMeldung("Beim Speichern ist ein Fehler aufgetreten.", "fehler");
 
     } finally {
         statusSpeichern.disabled = false;
