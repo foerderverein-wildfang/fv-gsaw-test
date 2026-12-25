@@ -535,7 +535,7 @@ if (page === "password-reset") {
 
         <label>
           Gewünschter Jahresbeitrag
-          <select id="beitragAuswahl" required>
+          <select id="beitragAuswahl" name="beitragAuswahl" required>
             <option value="6">6,00 €</option>
             <option value="12">12,00 €</option>
             <option value="24">24,00 €</option>
@@ -546,7 +546,7 @@ if (page === "password-reset") {
 
         <label id="eigenerBeitragFeld" hidden>
           Eigener Jahresbeitrag in €
-          <input id="eigenerBeitrag"
+          <input id="eigenerBeitrag" name="eigenerBeitrag"
             type="number" min="6" step="0.01"
             placeholder="Mindestens 6,00">
         </label>
