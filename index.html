@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
+
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#242a2d">
   <link rel="manifest" href="manifest.json">
@@ -1231,7 +1232,20 @@ statusSpeichern.addEventListener("click", async function() {
         alert("Der Status wurde nicht verändert.");
         return;
     }
+if (neuerStatus === "Genehmigt" || neuerStatus === "Abgelehnt") {
+    const entscheidung = neuerStatus === "Genehmigt"
+        ? "genehmigen"
+        : "ablehnen";
 
+    const bestaetigt = confirm(
+        `Möchtest du den Mitgliedsantrag von ${antrag.vorname} ${antrag.nachname} wirklich ${entscheidung}?`
+    );
+
+    if (!bestaetigt) {
+        statusAuswahl.value = antrag.status;
+        return;
+    }
+}
     statusSpeichern.disabled = true;
     statusSpeichern.textContent = "Speichert...";
 
