@@ -257,6 +257,10 @@ select:focus-visible {
   outline-offset: 2px;
 }
 </style>
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+  defer>
+</script>
 </head>
 
 <body>
@@ -625,7 +629,10 @@ if (page === "password-reset") {
   Es werden keine Anträge übermittelt.
 </p>
 
-        <button class="primary" type="submit">
+  <div
+  class="cf-turnstile"
+  data-sitekey="0x4AAAAAAHBIeJCsXJKh_KBBY">
+</div>      <button class="primary" type="submit">
           Mitgliedsantrag prüfen (Demo)
         </button>
 
@@ -634,6 +641,32 @@ if (page === "password-reset") {
 
     <div id="feedback" aria-live="polite"></div>
   `;
+   const turnstileContainer = document.querySelector(
+        "#demoForm .cf-turnstile"
+    );
+
+    if (turnstileContainer) {
+    let versuche = 0;
+
+    const starteTurnstile = () => {
+        if (!turnstileContainer.isConnected) return;
+
+        if (window.turnstile) {
+            window.turnstile.render(turnstileContainer, {
+                sitekey: turnstileContainer.dataset.sitekey
+            });
+            return;
+        }
+
+        if (++versuche < 20) {
+            setTimeout(starteTurnstile, 250);
+        } else {
+            console.error("Cloudflare Turnstile konnte nicht geladen werden.");
+        }
+    };
+
+    starteTurnstile();
+}
 }
   if (page === "help") {
     content.innerHTML = `
