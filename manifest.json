@@ -1,22 +1,23 @@
 {
-  "name": "Förderverein GSAW",
-"short_name": "FV GSAW",
-  "description": "Die App des Fördervereins der Grundschule am Wildfang in Gronau (Leine)",
-  "start_url": "/",
-  "scope": "/",
+  "name": "Förderverein GSAW TEST",
+"short_name": "FV GSAW Test",
+"description": "Testversion der Fördervereins-App der Grundschule am Wildfang",
+"id": "/fv-gsaw-test/",
+"start_url": "/fv-gsaw-test/",
+"scope": "/fv-gsaw-test/",
   "display": "standalone",
   "background_color": "#242a2d",
   "theme_color": "#30383a",
   "lang": "de",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/fv-gsaw-test/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/fv-gsaw-test/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
