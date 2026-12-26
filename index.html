@@ -454,8 +454,31 @@ if (page === "password-reset") {
     cursor:pointer;
     font-weight:bold;
   ">
-    🔔 Neueste Meldungen
-  </summary>
+    <span style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;">
+
+    <span style="display:inline-flex; align-items:center; gap:8px; min-width:0;">
+      <svg width="20" height="20" viewBox="0 0 24 24"
+           fill="none" stroke="white" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" style="flex-shrink:0;">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+      <span>Neueste Meldungen</span>
+    </span>
+
+    <span style="display:inline-flex; align-items:center; gap:9px; flex-shrink:0;">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/facebook.svg"
+           alt="Facebook"
+           style="width:19px; height:19px; filter:invert(1);">
+
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/instagram.svg"
+           alt="Instagram"
+           style="width:19px; height:19px; filter:invert(1);">
+    </span>
+
+  </span>
+</summary>
 
   <div style="
     display:grid;
