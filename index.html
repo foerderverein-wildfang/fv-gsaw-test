@@ -442,7 +442,15 @@ if (page === "password-reset") {
           Vorstandsbereich
         </button>
       </div>
+<style>
+  .meldungen-pfeil {
+    transition: transform 0.2s ease;
+  }
 
+  details[open] .meldungen-pfeil {
+    transform: rotate(180deg);
+  }
+</style>
 <!-- Neueste Meldungen: Facebook und Instagram -->
 <details style="margin-top:16px; margin-bottom:16px;">
   <summary style="
@@ -478,7 +486,7 @@ list-style:none;
       <img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/instagram.svg"
            alt="Instagram"
            style="width:19px; height:19px; filter:invert(1);">
-           <svg width="14" height="14" viewBox="0 0 24 24"
+          <svg class="meldungen-pfeil" width="14" height="14" viewBox="0 0 24 24"
      fill="none" stroke="white" stroke-width="2"
      stroke-linecap="round" stroke-linejoin="round"
      aria-hidden="true"
