@@ -1,118 +1,271 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Förderverein am Wildfang – NFC-Visitenkarte</title>
+  <meta name="theme-color" content="#edf7f0">
+
+  <title>Förderverein am Wildfang | Digitale Visitenkarte</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #edf7f0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(160deg, #eaf6ee, #f6faf7);
       color: #183d2b;
       text-align: center;
     }
+
     main {
       max-width: 480px;
       margin: 30px auto;
-      padding: 24px;
+      padding: 16px;
     }
+
     .card {
-      background: white;
-      padding: 28px 20px;
-      border-radius: 22px;
-      box-shadow: 0 6px 24px #163d291a;
+      background: #ffffff;
+      padding: 30px 22px;
+      border-radius: 24px;
+      box-shadow: 0 10px 35px rgba(0, 60, 30, 0.12);
     }
+
     .logo {
+      display: block;
       max-width: 210px;
       width: 100%;
       height: auto;
+      margin: 0 auto 18px;
     }
-    h1 { font-size: 25px; }
-    h2 { font-size: 18px; }
-    p { line-height: 1.6; }
-    .button {
-      display: block;
+
+    h1 {
+      font-size: 25px;
+      line-height: 1.25;
       margin: 12px 0;
-      padding: 16px;
-      border-radius: 12px;
-      background: #237a4b;
+      color: #174b31;
+    }
+
+    h2 {
+      font-size: 17px;
+      line-height: 1.45;
+      margin: 14px 0;
+      color: #285c40;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 14px 0;
+    }
+
+    .links {
+      margin-top: 28px;
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      margin: 12px 0;
+      padding: 14px 16px;
+      border-radius: 15px;
       color: white;
       text-decoration: none;
+      font-size: 15px;
       font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .button:hover { background: #185c38; }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 15px rgba(0,0,0,0.15);
+    }
+
+    .icon {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    .facebook {
+      background: #1877f2;
+    }
+
+    .instagram {
+      background: linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+      );
+    }
+
+    .whatsapp {
+      background: #128c4a;
+    }
+
+    .app {
+      background: #24764c;
+    }
+
+    .member {
+      background: #c94f76;
+    }
+
+    .email {
+      background: #526b83;
+    }
+
     footer {
-      margin-top: 25px;
+      margin-top: 28px;
       font-size: 12px;
-      color: #557363;
+      line-height: 1.5;
+      color: #718779;
+    }
+
+    @media (max-width: 380px) {
+      main {
+        margin: 12px auto;
+        padding: 10px;
+      }
+
+      .card {
+        padding: 24px 15px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .button {
+        font-size: 14px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main>
-    <div class="card">
 
-      <img
-        class="logo"
-        src="Logo-Foerderverein-250x141.png"
-        alt="Logo des Fördervereins">
+<main>
+  <div class="card">
 
-      <h1>❤️ Kleine Beiträge. Große Wirkung.</h1>
+    <img
+      class="logo"
+      src="Logo-Foerderverein-250x141.png"
+      alt="Logo des Fördervereins">
 
-      <h2>Förderverein der Grundschule am Wildfang e. V.</h2>
+    <h1>❤️ Kleine Beiträge.<br>Große Wirkung.</h1>
 
-      <p>
-        Mit Herz und Engagement setzen wir uns
-        für unsere Kinder ein.
-      </p>
+    <h2>
+      Förderverein der Grundschule<br>
+      am Wildfang e. V.
+    </h2>
 
-      <p>
-        Folge uns, werde Teil unserer Gemeinschaft
-        und gestalte mit uns eine bunte Schulzeit!
-      </p>
+    <p>
+      Mit Herz und Engagement setzen wir uns
+      für unsere Kinder ein.
+    </p>
 
-      <a class="button"
+    <p>
+      Folge uns, werde Teil unserer Gemeinschaft
+      und gestalte mit uns eine bunte Schulzeit!
+    </p>
+
+    <div class="links">
+
+      <!-- FACEBOOK -->
+      <a class="button facebook"
          href="https://www.facebook.com/GrundschuleamWildfang?locale=de_DE">
-        🔵 Facebook besuchen
+
+        <svg class="icon" viewBox="0 0 24 24"
+             fill="white" aria-hidden="true">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/>
+        </svg>
+
+        Facebook besuchen
       </a>
 
-      <a class="button"
+      <!-- INSTAGRAM -->
+      <a class="button instagram"
          href="https://www.instagram.com/foerdervereindergrundschule?dmpr=bDQ1and3NXp0M2c3">
-        📸 Instagram besuchen
+
+        <svg class="icon" viewBox="0 0 24 24"
+             fill="none" stroke="white"
+             stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20"
+                rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="18" cy="6" r="1" fill="white"/>
+        </svg>
+
+        Instagram besuchen
       </a>
 
-      <a class="button"
+      <!-- WHATSAPP KANAL -->
+      <a class="button whatsapp"
          href="https://whatsapp.com/channel/0029VaCecXKBfxoF9uL03744">
-        🟢 WhatsApp-Kanal abonnieren
+
+        <svg class="icon" viewBox="0 0 24 24"
+             fill="none" stroke="white"
+             stroke-width="2" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/>
+          <path d="M9 8c1 4 3 6 7 7"/>
+        </svg>
+
+        WhatsApp-Kanal abonnieren
       </a>
 
-      <a class="button"
+      <!-- WHATSAPP NACHRICHT -->
+      <a class="button whatsapp"
          href="https://wa.me/4915751086321">
-        💬 WhatsApp-Nachricht senden
+
+        <svg class="icon" viewBox="0 0 24 24"
+             fill="none" stroke="white"
+             stroke-width="2" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/>
+          <path d="M9 8c1 4 3 6 7 7"/>
+        </svg>
+
+        WhatsApp-Nachricht senden
       </a>
 
-      <a class="button"
+      <!-- VEREINS APP -->
+      <a class="button app"
          href="https://foerderverein-wildfang.github.io/fv-gsaw-test/">
+
         🌐 Unsere Vereins-App
       </a>
 
-      <a class="button"
+      <!-- MITGLIED WERDEN -->
+      <a class="button member"
          href="https://foerderverein-wildfang.github.io/fv-gsaw-test/">
+
         ❤️ Mitglied werden
       </a>
 
-      <a class="button"
+      <!-- EMAIL -->
+      <a class="button email"
          href="mailto:foerderverein@gsaw-gronau.de">
+
         ✉️ E-Mail schreiben
       </a>
 
-      <footer>
-        Förderverein der Grundschule am Wildfang e. V.
-      </footer>
-
     </div>
-  </main>
+
+    <footer>
+      Förderverein der Grundschule am Wildfang e. V.
+    </footer>
+
+  </div>
+</main>
+
 </body>
 </html>
