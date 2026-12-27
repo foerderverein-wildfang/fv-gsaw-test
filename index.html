@@ -450,10 +450,18 @@ if (page === "password-reset") {
   details[open] .meldungen-pfeil {
     transform: rotate(180deg);
   }
+  /* Hinweis auf neue Vereinsmeldungen */
+#neueste-meldungen.hat-neue-meldungen #meldungen-kopf {
+  border-color: #ff9800 !important;
+}
+
+#neueste-meldungen.hat-neue-meldungen #meldungen-glocke {
+  stroke: #ff9800;
+}
 </style>
 <!-- Neueste Meldungen: Facebook und Instagram -->
-<details style="margin-top:16px; margin-bottom:16px;">
-  <summary style="
+<details id="neueste-meldungen" style="margin-top:16px; margin-bottom:16px;">
+  <summary id="meldungen-kopf" style="
     background:#30383a;
     color:#ffffff;
     padding:15px;
@@ -468,7 +476,7 @@ list-style:none;
     <span style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;">
 
     <span style="display:inline-flex; align-items:center; gap:8px; min-width:0;">
-      <svg width="20" height="20" viewBox="0 0 24 24"
+      <svg id="meldungen-glocke" width="20" height="20" viewBox="0 0 24 24"
            fill="none" stroke="white" stroke-width="1.8"
            stroke-linecap="round" stroke-linejoin="round"
            aria-hidden="true" style="flex-shrink:0;">
@@ -2158,10 +2166,72 @@ async function ladeVereinsmeldungen() {
 
     if (!data || data.length === 0) {
       bereich.textContent = "Zurzeit keine neuen Vereinsmeldungen.";
-      return;
+     document.getElementById("neueste-meldungen")?.classList.remove("hat-neue-meldungen"); return;
+    }
+      // Neue Vereinsmeldungen erkennen
+const meldungenBox = document.getElementById("neueste-meldungen");
+const speicherKey = "fv-gsaw-gelesene-meldungen";
+
+if (meldungenBox) {
+  const aktuelleIds = data.map(m => String(m.id));
+
+  let geleseneIds = [];
+
+  try {
+    geleseneIds = JSON.parse(
+      localStorage.getItem(speicherKey) || "[]"
+    );
+
+    if (!Array.isArray(geleseneIds)) {
+      geleseneIds = [];
+    }
+  } catch {
+    geleseneIds = [];
+  }
+
+  const neueMeldungen = aktuelleIds.some(
+    id => !geleseneIds.includes(id)
+  );
+  meldungenBox.classList.toggle(
+    "hat-neue-meldungen",
+    neueMeldungen
+  );
+
+  function alsGelesenMarkieren() {
+    const alleGelesenen = [
+      ...new Set([...geleseneIds, ...aktuelleIds])
+    ];
+
+    try {
+      localStorage.setItem(
+        speicherKey,
+        JSON.stringify(alleGelesenen)
+      );
+    } catch {
+      // Speicherung ist eventuell deaktiviert.
     }
 
-    for (const meldung of data) {
+    meldungenBox.classList.remove(
+      "hat-neue-meldungen"
+    );
+  }
+
+  if (meldungenBox.open) {
+    alsGelesenMarkieren();
+  } else {
+    meldungenBox.addEventListener(
+      "toggle",
+      () => {
+        if (meldungenBox.open) {
+          alsGelesenMarkieren();
+        }
+      },
+      { once: true }
+    );
+  }
+}
+
+for (const meldung of data) {
       const karte = document.createElement("div");
 
       karte.style.cssText = `
