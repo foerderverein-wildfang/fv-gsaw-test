@@ -264,7 +264,76 @@ select:focus-visible {
 </head>
 
 <body>
+<!-- FV-GSAW: Eigener Startbildschirm -->
+<style>
+  #fv-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #24292c;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 15vh 20px 7vh;
+    text-align: center;
+  }
 
+  #fv-splash h1 {
+    font-size: clamp(18px, 5vw, 26px);
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  #fv-splash img {
+    width: min(75vw, 300px);
+    height: auto;
+  }
+
+  #fv-splash .signatur {
+    align-self: flex-start;
+    font-size: 15px;
+    color: #ffffff;
+  }
+
+  #fv-splash .signatur span {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 28px;
+    margin-left: 6px;
+  }
+</style>
+
+<div id="fv-splash" role="status"
+     aria-label="Förderverein wird geladen">
+
+  <h1>
+    Förderverein der<br>
+    Grundschule am Wildfang e.V.
+  </h1>
+
+  <img src="icon-512.png"
+       alt="Original-Logo des Fördervereins">
+
+  <div class="signatur">
+    APP by <span>Thomas Höckner</span>
+  </div>
+
+</div>
+  <script>
+  // FV-GSAW: Startbildschirm nach 2 Sekunden ausblenden
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      const splash = document.getElementById("fv-splash");
+
+      if (splash) {
+        splash.remove();
+      }
+    }, 2000);
+  });
+</script>
 <div class="app">
 
 <header>
