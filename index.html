@@ -1664,8 +1664,21 @@ if (action === "manage-news") {
            maxlength="150" required>
 
     <label for="meldung-text">Meldungstext</label>
-    <textarea id="meldung-text" rows="5"
-              maxlength="3000" required></textarea>
+    <textarea id="meldung-text"
+          rows="5"
+          maxlength="3000"
+          required
+          style="display:block;
+                 width:100%;
+                 box-sizing:border-box;
+                 min-height:130px;
+                 padding:12px;
+                 background:#263033;
+                 color:#ffffff;
+                 border:1px solid #52605c;
+                 border-radius:8px;
+                 font:inherit;
+                 resize:vertical;"></textarea>
 
     <label for="meldung-link">Facebook-Link (optional)</label>
     <input id="meldung-link" type="url">
