@@ -1348,7 +1348,17 @@ Antragsstatus wird getestet.
             Veranstaltungen verwalten
           </button>
         </div>
-
+<div class="card">
+  <h3>Vereinsmeldungen</h3>
+  <p>
+    Aktuelle Vereinsmeldungen erstellen,
+    bearbeiten und veröffentlichen.
+  </p>
+  <button class="primary"
+          data-action="manage-news">
+    Meldungen verwalten
+  </button>
+</div>
         <div class="card">
           <h3>Excel-Export</h3>
           <p>
@@ -1623,6 +1633,137 @@ if (!email || !passwort) {
 
     alert("Falls für diese E-Mail-Adresse ein Konto besteht, erhältst du einen Link zum Zurücksetzen des Passworts.");
     return;
+}
+    // FV-GSAW: Vereinsmeldungen verwalten
+if (action === "manage-news") {
+  const { data: { user }, error } =
+    await supabaseClient.auth.getUser();
+
+  if (error || !user) {
+    alert("Bitte melde dich zuerst im Vorstandsbereich an.");
+    return;
+  }
+
+  const karte = button.closest(".card");
+  if (!karte) return;
+
+  let formular = karte.querySelector("#meldungen-formular");
+
+  if (formular) {
+    formular.hidden = !formular.hidden;
+    return;
+  }
+
+  formular = document.createElement("div");
+  formular.id = "meldungen-formular";
+  formular.style.marginTop = "16px";
+
+  formular.innerHTML = `
+    <label for="meldung-titel">Überschrift</label>
+    <input id="meldung-titel" type="text"
+           maxlength="150" required>
+
+    <label for="meldung-text">Meldungstext</label>
+    <textarea id="meldung-text" rows="5"
+              maxlength="3000" required></textarea>
+
+    <label for="meldung-link">Facebook-Link (optional)</label>
+    <input id="meldung-link" type="url">
+
+    <p>Neue Meldungen werden zunächst als Entwurf gespeichert.</p>
+    <button type="button"
+        class="primary"
+        data-action="save-news">
+  Als Entwurf speichern
+</button>
+  `;
+
+  karte.appendChild(formular);
+  return;
+}
+    // FV-GSAW: Vereinsmeldung als Entwurf speichern
+if (action === "save-news") {
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    alert("Bitte melde dich zuerst im Vorstandsbereich an.");
+    return;
+  }
+
+  const formular = button.closest("#meldungen-formular");
+
+  if (!formular) {
+    alert("Das Meldungsformular wurde nicht gefunden.");
+    return;
+  }
+
+  const titel = formular.querySelector("#meldung-titel").value.trim();
+  const text = formular.querySelector("#meldung-text").value.trim();
+  const facebookLink =
+    formular.querySelector("#meldung-link").value.trim();
+
+  if (!titel || !text) {
+    alert("Bitte Überschrift und Meldungstext eingeben.");
+    return;
+  }
+
+  if (facebookLink) {
+    try {
+      const url = new URL(facebookLink);
+
+      if (
+        url.protocol !== "https:" ||
+        !(
+          url.hostname === "facebook.com" ||
+          url.hostname.endsWith(".facebook.com") ||
+          url.hostname === "fb.watch"
+        )
+      ) {
+        alert("Bitte einen gültigen HTTPS-Facebook-Link eingeben.");
+        return;
+      }
+    } catch {
+      alert("Der Facebook-Link ist ungültig.");
+      return;
+    }
+  }
+
+  button.disabled = true;
+  button.textContent = "Wird gespeichert ...";
+
+  try {
+    const { error } = await supabaseClient
+      .from("vereinsmeldungen")
+      .insert({
+        titel: titel,
+        text: text,
+        facebook_link: facebookLink || null,
+        freigegeben: false
+      });
+
+    if (error) throw error;
+
+    alert("Die Vereinsmeldung wurde als Entwurf gespeichert.");
+
+    formular.querySelector("#meldung-titel").value = "";
+    formular.querySelector("#meldung-text").value = "";
+    formular.querySelector("#meldung-link").value = "";
+
+  } catch (fehler) {
+    console.error("Fehler beim Speichern der Vereinsmeldung:", fehler);
+
+    alert(
+      "Die Meldung konnte nicht gespeichert werden. " +
+      "Bitte prüfe deine Vorstandsberechtigung."
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Als Entwurf speichern";
+  }
+
+  return;
 }
     if (action === "applications") {
       const { data: { user }, error: userError } =
