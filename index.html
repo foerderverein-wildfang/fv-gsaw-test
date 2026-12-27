@@ -1689,6 +1689,13 @@ if (action === "manage-news") {
         data-action="save-news">
   Als Entwurf speichern
 </button>
+<button type="button"
+        class="primary"
+        data-action="update-news"
+        hidden
+        style="margin-top:10px;">
+  Änderungen speichern
+</button>
   `;
 const meldungenListe = document.createElement("div");
 meldungenListe.id = "meldungen-verwaltung-liste";
@@ -1700,7 +1707,182 @@ formular.appendChild(meldungenListe);
   return;
 }
     // FV-GSAW: Vereinsmeldung als Entwurf speichern
-if (action === "save-news") {
+// FV-GSAW: Vorhandene Vereinsmeldung bearbeiten
+if (action === "edit-news") {
+  const meldungId = Number(button.dataset.id);
+
+  if (!Number.isSafeInteger(meldungId) || meldungId <= 0) {
+    alert("Ungültige Meldungs-ID.");
+    return;
+  }
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    alert("Bitte zuerst im Vorstandsbereich anmelden.");
+    return;
+  }
+
+  const { data: meldung, error } = await supabaseClient
+    .from("vereinsmeldungen")
+    .select("id,titel,text,facebook_link")
+    .eq("id", meldungId)
+    .single();
+
+  if (error || !meldung) {
+    alert("Die Vereinsmeldung konnte nicht geladen werden.");
+    return;
+  }
+
+  const formular = document.getElementById("meldungen-formular");
+
+  if (!formular) {
+    alert("Bitte zuerst die Nachrichtenverwaltung öffnen.");
+    return;
+  }
+
+  formular.querySelector("#meldung-titel").value =
+    meldung.titel || "";
+
+  formular.querySelector("#meldung-text").value =
+    meldung.text || "";
+
+  formular.querySelector("#meldung-link").value =
+    meldung.facebook_link || "";
+
+  formular.dataset.editId = String(meldung.id);
+
+  const speichern = formular.querySelector(
+    '[data-action="save-news"]'
+  );
+
+  if (speichern) {
+    speichern.disabled = true;
+    speichern.textContent = "Bearbeitung wird vorbereitet";
+  }
+onst updateButton = formular.querySelector(
+  '[data-action="update-news"]'
+);
+
+if (updateButton) {
+  updateButton.hidden = false;
+}
+  formular.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  return;
+}
+    // FV-GSAW: Bearbeitete Vereinsmeldung speichern
+if (action === "update-news") {
+  const formular = button.closest("#meldungen-formular");
+  if (!formular) return;
+
+  const meldungId = Number(formular.dataset.editId);
+
+  if (!Number.isSafeInteger(meldungId) || meldungId <= 0) {
+    alert("Bitte zuerst eine Meldung zum Bearbeiten auswählen.");
+    return;
+  }
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    alert("Bitte zuerst im Vorstandsbereich anmelden.");
+    return;
+  }
+
+  const titel = formular.querySelector("#meldung-titel").value.trim();
+  const text = formular.querySelector("#meldung-text").value.trim();
+  const facebookLink =
+    formular.querySelector("#meldung-link").value.trim();
+
+  if (!titel || !text || titel.length > 150 || text.length > 3000) {
+    alert("Bitte gültige Überschrift und Meldungstext eingeben.");
+    return;
+  }
+
+  if (facebookLink) {
+    try {
+      const url = new URL(facebookLink);
+
+      if (
+        url.protocol !== "https:" ||
+        !(
+          url.hostname === "facebook.com" ||
+          url.hostname.endsWith(".facebook.com") ||
+          url.hostname === "fb.watch"
+        )
+      ) {
+        alert("Bitte einen gültigen HTTPS-Facebook-Link eingeben.");
+        return;
+      }
+    } catch {
+      alert("Der Facebook-Link ist ungültig.");
+      return;
+    }
+  }
+
+  button.disabled = true;
+  button.textContent = "Wird gespeichert ...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("vereinsmeldungen")
+      .update({
+        titel,
+        text,
+        facebook_link: facebookLink || null
+      })
+      .eq("id", meldungId)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length !== 1) {
+      throw new Error("Keine Meldung aktualisiert.");
+    }
+
+    alert("Änderungen erfolgreich gespeichert.");
+
+    delete formular.dataset.editId;
+
+    formular.querySelector("#meldung-titel").value = "";
+    formular.querySelector("#meldung-text").value = "";
+    formular.querySelector("#meldung-link").value = "";
+
+    const entwurfButton = formular.querySelector(
+      '[data-action="save-news"]'
+    );
+
+    if (entwurfButton) {
+      entwurfButton.disabled = false;
+      entwurfButton.textContent = "Als Entwurf speichern";
+    }
+
+    button.hidden = true;
+
+    await ladeMeldungenVerwaltung();
+
+  } catch (fehler) {
+    console.error("Fehler beim Aktualisieren:", fehler);
+
+    alert(
+      "Die Änderungen konnten nicht gespeichert werden. " +
+      "Bitte prüfe deine Berechtigung."
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Änderungen speichern";
+  }
+
+  return;
+}
+    if (action === "save-news") {
   const { data: { user }, error: authError } =
     await supabaseClient.auth.getUser();
 
@@ -2374,7 +2556,17 @@ async function ladeMeldungenVerwaltung() {
       text.textContent = meldung.text || "";
       text.style.whiteSpace = "pre-wrap";
       karte.appendChild(text);
+onst bearbeitenButton = document.createElement("button");
 
+bearbeitenButton.type = "button";
+bearbeitenButton.className = "primary";
+bearbeitenButton.textContent = "Bearbeiten";
+bearbeitenButton.dataset.action = "edit-news";
+bearbeitenButton.dataset.id = String(meldung.id);
+
+bearbeitenButton.style.marginTop = "10px";
+
+karte.appendChild(bearbeitenButton);
       liste.appendChild(karte);
     }
 
