@@ -1777,7 +1777,80 @@ if (updateButton) {
   return;
 }
     // FV-GSAW: Bearbeitete Vereinsmeldung speichern
-if (action === "update-news") {
+// FV-GSAW: Vereinsmeldung veroeffentlichen oder zurueckziehen
+if (action === "toggle-news") {
+  const meldungId = Number(button.dataset.id);
+  const veroeffentlichen = button.dataset.publish === "true";
+
+  if (!Number.isSafeInteger(meldungId) || meldungId <= 0) {
+    alert("Ungueltige Meldungs-ID.");
+    return;
+  }
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    alert("Bitte zuerst im Vorstandsbereich anmelden.");
+    return;
+  }
+
+  const frage = veroeffentlichen
+    ? "Moechtest du diese Vereinsmeldung wirklich veroeffentlichen?"
+    : "Moechtest du diese Vereinsmeldung wirklich zurueckziehen?";
+
+  if (!confirm(frage)) return;
+
+  button.disabled = true;
+  button.textContent = "Wird gespeichert ...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("vereinsmeldungen")
+      .update({
+        freigegeben: veroeffentlichen
+      })
+      .eq("id", meldungId)
+      .eq("freigegeben", !veroeffentlichen)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length !== 1) {
+      throw new Error("Keine Meldung aktualisiert.");
+    }
+
+    alert(
+      veroeffentlichen
+        ? "Vereinsmeldung erfolgreich veroeffentlicht."
+        : "Vereinsmeldung erfolgreich zurueckgezogen."
+    );
+
+    await ladeMeldungenVerwaltung();
+
+    if (typeof ladeVereinsmeldungen === "function") {
+      await ladeVereinsmeldungen();
+    }
+
+  } catch (fehler) {
+    console.error("Fehler bei der Statusaenderung:", fehler);
+
+    alert(
+      "Die Statusaenderung konnte nicht gespeichert werden. " +
+      "Bitte pruefe deine Berechtigung."
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = veroeffentlichen
+      ? "Veroeffentlichen"
+      : "Zurueckziehen";
+  }
+
+  return;
+}
+
+    if (action === "update-news") {
   const formular = button.closest("#meldungen-formular");
   if (!formular) return;
 
@@ -2567,8 +2640,27 @@ bearbeitenButton.dataset.id = String(meldung.id);
 
 bearbeitenButton.style.marginTop = "10px";
 
+// FV-GSAW: Veröffentlichen oder zurückziehen
+const statusButton = document.createElement("button");
+
+statusButton.type = "button";
+statusButton.className = "primary";
+statusButton.dataset.action = "toggle-news";
+statusButton.dataset.id = String(meldung.id);
+
+statusButton.dataset.publish =
+  meldung.freigegeben ? "false" : "true";
+
+statusButton.textContent = meldung.freigegeben
+  ? "Zurückziehen"
+  : "Veröffentlichen";
+
+statusButton.style.marginLeft = "8px";
+statusButton.style.marginTop = "10px";
+
 karte.appendChild(bearbeitenButton);
-      liste.appendChild(karte);
+karte.appendChild(statusButton);
+liste.appendChild(karte);
     }
 
   } catch (fehler) {
