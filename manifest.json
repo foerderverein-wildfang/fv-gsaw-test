@@ -6,7 +6,7 @@
 "start_url": "/fv-gsaw-test/",
 "scope": "/fv-gsaw-test/",
   "display": "standalone",
-  "background_color": "#242a2d",
+  "background_color": "#24292c",
   "theme_color": "#30383a",
   "lang": "de",
   "icons": [
