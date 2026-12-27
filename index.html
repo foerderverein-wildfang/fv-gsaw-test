@@ -1690,8 +1690,13 @@ if (action === "manage-news") {
   Als Entwurf speichern
 </button>
   `;
+const meldungenListe = document.createElement("div");
+meldungenListe.id = "meldungen-verwaltung-liste";
+meldungenListe.style.marginTop = "20px";
 
+formular.appendChild(meldungenListe);
   karte.appendChild(formular);
+  ladeMeldungenVerwaltung();
   return;
 }
     // FV-GSAW: Vereinsmeldung als Entwurf speichern
@@ -2297,6 +2302,87 @@ if (artikelListe.length > 3) {
         "Die Schulnachrichten sind momentan nicht verfügbar.";
     }
     console.error(fehler);
+  }
+}
+  // FV-GSAW: Vereinsmeldungen im Vorstand anzeigen
+async function ladeMeldungenVerwaltung() {
+  const liste = document.getElementById(
+    "meldungen-verwaltung-liste"
+  );
+
+  if (!liste) return;
+
+  liste.textContent = "Meldungen werden geladen ...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      liste.textContent = "Bitte zuerst anmelden.";
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("vereinsmeldungen")
+      .select("id,titel,text,facebook_link,freigegeben,created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+
+    liste.replaceChildren();
+
+    const titel = document.createElement("h4");
+    titel.textContent = "Vorhandene Vereinsmeldungen";
+    liste.appendChild(titel);
+
+    if (!data || data.length === 0) {
+      const hinweis = document.createElement("p");
+      hinweis.textContent = "Keine Meldungen vorhanden.";
+      liste.appendChild(hinweis);
+      return;
+    }
+
+    for (const meldung of data) {
+      const karte = document.createElement("div");
+
+      karte.style.cssText = `
+        background:#263033;
+        border:1px solid #52605c;
+        border-radius:10px;
+        padding:12px;
+        margin-top:10px;
+      `;
+
+      const name = document.createElement("strong");
+      name.textContent = meldung.titel;
+      karte.appendChild(name);
+
+      const status = document.createElement("p");
+      status.textContent = meldung.freigegeben
+        ? "Veröffentlicht"
+        : "Entwurf";
+
+      status.style.color = meldung.freigegeben
+        ? "#7ee0a0"
+        : "#ffcc00";
+
+      karte.appendChild(status);
+
+      const text = document.createElement("p");
+      text.textContent = meldung.text || "";
+      text.style.whiteSpace = "pre-wrap";
+      karte.appendChild(text);
+
+      liste.appendChild(karte);
+    }
+
+  } catch (fehler) {
+    console.error("Meldungsverwaltung konnte nicht geladen werden.");
+
+    liste.textContent =
+      "Meldungen konnten nicht geladen werden.";
   }
 }
  // FV-GSAW: Freigegebene Vereinsmeldungen laden
