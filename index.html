@@ -557,6 +557,15 @@ list-style:none;
     </a>
 
   </div>
+  <!-- Vereinsmeldungen aus Supabase -->
+<div id="vereinsmeldungen-liste"
+     style="margin-top:12px;"
+     aria-live="polite">
+  <p style="color:#cccccc; font-size:14px;">
+    Vereinsmeldungen werden geladen ...
+  </p>
+</div>
+
 </details>
       <div class="card" style="margin-top:16px">
         <h3>Aktuelles</h3>
@@ -2127,6 +2136,109 @@ if (artikelListe.length > 3) {
     console.error(fehler);
   }
 }
+ // FV-GSAW: Freigegebene Vereinsmeldungen laden
+async function ladeVereinsmeldungen() {
+  const bereich = document.getElementById("vereinsmeldungen-liste");
+
+  if (!bereich) return;
+
+  bereich.textContent = "Vereinsmeldungen werden geladen ...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("vereinsmeldungen")
+      .select("id,titel,text,facebook_link,veroeffentlicht_am,created_at")
+      .eq("freigegeben", true)
+      .order("created_at", { ascending: false })
+      .limit(3);
+
+    if (error) throw error;
+
+    bereich.replaceChildren();
+
+    if (!data || data.length === 0) {
+      bereich.textContent = "Zurzeit keine neuen Vereinsmeldungen.";
+      return;
+    }
+
+    for (const meldung of data) {
+      const karte = document.createElement("div");
+
+      karte.style.cssText = `
+        background:#30383a;
+        border:1px solid #52605c;
+        border-radius:10px;
+        padding:12px;
+        margin-top:10px;
+      `;
+
+      const titel = document.createElement("strong");
+      titel.textContent = meldung.titel || "Vereinsmeldung";
+      karte.appendChild(titel);
+
+      const datumWert =
+        meldung.veroeffentlicht_am || meldung.created_at;
+
+      if (datumWert) {
+        const datum = new Date(datumWert);
+
+        if (!Number.isNaN(datum.getTime())) {
+          const datumElement = document.createElement("div");
+          datumElement.style.cssText =
+            "font-size:12px;color:#cccccc;margin-top:5px;";
+
+          datumElement.textContent =
+            datum.toLocaleDateString("de-DE");
+
+          karte.appendChild(datumElement);
+        }
+      }
+
+      if (meldung.text) {
+        const text = document.createElement("p");
+        text.textContent = meldung.text;
+        text.style.cssText =
+          "font-size:14px;line-height:1.5;margin:10px 0;";
+
+        karte.appendChild(text);
+      }
+
+      if (meldung.facebook_link) {
+        try {
+          const linkUrl = new URL(meldung.facebook_link);
+
+          if (
+            linkUrl.protocol === "https:" &&
+            (
+              linkUrl.hostname === "facebook.com" ||
+              linkUrl.hostname.endsWith(".facebook.com") ||
+              linkUrl.hostname === "fb.watch"
+            )
+          ) {
+            const link = document.createElement("a");
+            link.href = linkUrl.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Auf Facebook ansehen";
+            link.style.color = "#8fc4ff";
+
+            karte.appendChild(link);
+          }
+        } catch {
+          // Ungueltige Links werden nicht angezeigt.
+        }
+      }
+
+      bereich.appendChild(karte);
+    }
+
+  } catch (fehler) {
+    console.error("Vereinsmeldungen konnten nicht geladen werden.");
+
+    bereich.textContent =
+      "Vereinsmeldungen sind momentan nicht verfügbar.";
+  }
+}
   async function ladeVeranstaltungen() {
   const bereich = document.getElementById("veranstaltungen");
   if (!bereich) return;
@@ -2284,6 +2396,7 @@ if (vergangeneTermine.length) {
     showPage("home");
 }
   ladeSchulnachrichten();
+  ladeVereinsmeldungen();
   
 </script>
 
