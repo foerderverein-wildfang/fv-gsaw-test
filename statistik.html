@@ -193,7 +193,43 @@
     .secondary:hover {
       border-color: var(--green);
     }
+/* Zeitraum-Auswahl */
 
+.zeitraum-auswahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.zeitraum-auswahl button {
+  background: #1c292c;
+  color: #d4e2dc;
+  border: 1px solid #38504a;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zeitraum-auswahl button:hover {
+  border-color: var(--green);
+  background: #263b35;
+}
+
+.zeitraum-auswahl button.aktiv {
+  background: linear-gradient(100deg, #3cae7d, #69d69d);
+  color: #10221b;
+  border-color: #69d69d;
+  font-weight: 800;
+}
+
+.zeitraum-auswahl button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
     .cards {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -513,7 +549,35 @@
           </button>
         </div>
       </div>
+<!-- Zeitraum-Auswahl -->
 
+<div class="zeitraum-auswahl" id="zeitraumAuswahl">
+
+  <button type="button" data-zeitraum="heute">
+    Heute
+  </button>
+
+  <button type="button" data-zeitraum="7tage">
+    7 Tage
+  </button>
+
+  <button type="button" data-zeitraum="30tage">
+    30 Tage
+  </button>
+
+  <button type="button" data-zeitraum="jahr">
+    Dieses Jahr
+  </button>
+
+  <button
+    type="button"
+    data-zeitraum="gesamt"
+    class="aktiv"
+  >
+    Gesamt
+  </button>
+
+</div>
       <!-- Statistik-Kacheln -->
 
       <div class="cards">
@@ -675,7 +739,7 @@
     let client = null;
 
     let chartInstance = null;
-
+let aktuellerZeitraum = "gesamt";
     const configured = Boolean(
       SUPABASE_URL &&
       SUPABASE_ANON_KEY &&
@@ -758,11 +822,14 @@
       try {
         const { data, error } =
           await client.functions.invoke(
-            STATISTIK_READ_FUNCTION,
-            {
-              method: "POST"
-            }
-          );
+  STATISTIK_READ_FUNCTION,
+  {
+    method: "POST",
+    body: {
+      zeitraum: aktuellerZeitraum
+    }
+  }
+);
 
         if (error) {
           throw error;
@@ -1061,7 +1128,28 @@ document.getElementById("bereichInstagram").textContent =
     document
       .getElementById("refresh")
       .addEventListener("click", loadStats);
+/*
+ * ZEITRAUM-BUTTONS
+ */
 
+document
+  .querySelectorAll("#zeitraumAuswahl button")
+  .forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+      aktuellerZeitraum = button.dataset.zeitraum;
+
+      document
+        .querySelectorAll("#zeitraumAuswahl button")
+        .forEach(b => b.classList.remove("aktiv"));
+
+      button.classList.add("aktiv");
+
+      await loadStats();
+    });
+
+  });
   </script>
 </body>
 </html>
