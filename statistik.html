@@ -264,7 +264,36 @@
       display: none !important;
     }
 
-    /* Diagramm */
+    /* Bereichsstatistik */
+
+.bereichs-statistik {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.bereich-zeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #1c292c;
+  border: 1px solid #38504a;
+  border-radius: 11px;
+}
+
+.bereich-zeile span {
+  color: #d4e2dc;
+  font-size: 14px;
+}
+
+.bereich-zeile strong {
+  color: #69d69d;
+  font-size: 20px;
+  font-weight: 800;
+}/* Diagramm */
 
     .chart-header {
       display: flex;
@@ -570,11 +599,34 @@
         <div class="panel">
           <h2>Bereiche im Überblick</h2>
 
-          <div class="empty">
-            Vereins-App · NFC-Visitenkarte
-            <br>
-            Gewinnspiele · Website
-          </div>
+          <div id="bereichsStatistik" class="bereichs-statistik">
+
+  <div class="bereich-zeile">
+    <span>🏠 Vereins-App</span>
+    <strong id="bereichApp">–</strong>
+  </div>
+
+  <div class="bereich-zeile">
+    <span>📱 NFC-Visitenkarte</span>
+    <strong id="bereichNfc">–</strong>
+  </div>
+
+  <div class="bereich-zeile">
+    <span>🎟️ Gewinnspielseite</span>
+    <strong id="bereichGewinnspiel">–</strong>
+  </div>
+
+  <div class="bereich-zeile">
+    <span>🔵 Facebook-Klicks</span>
+    <strong id="bereichFacebook">–</strong>
+  </div>
+
+  <div class="bereich-zeile">
+    <span>🟣 Instagram-Klicks</span>
+    <strong id="bereichInstagram">–</strong>
+  </div>
+
+</div>
         </div>
 
       </div>
@@ -741,7 +793,26 @@
          */
 
         await renderChart(data.diagrammDaten);
+/*
+ * BEREICHSSTATISTIK AKTUALISIEREN
+ */
 
+const bereiche = data.bereiche || {};
+
+document.getElementById("bereichApp").textContent =
+  bereiche.vereinsapp ?? 0;
+
+document.getElementById("bereichNfc").textContent =
+  bereiche["nfc-visitenkarte"] ?? 0;
+
+document.getElementById("bereichGewinnspiel").textContent =
+  bereiche.gewinnspiele ?? 0;
+
+document.getElementById("bereichFacebook").textContent =
+  "–";
+
+document.getElementById("bereichInstagram").textContent =
+  "–";
         note.textContent =
           "Statistikdaten aus der geschützten Abfrage.";
 
