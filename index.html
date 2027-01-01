@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3067,5 +3067,38 @@ if (vergangeneTermine.length) {
   
 </script>
 
+<script>
+/* FV-GSAW Teststatistik: keine Formulardaten erfassen. */
+(() => {
+  const site = 'vereinsapp';
+  const endpoint = 'https://dobxwxweyztegnpksguo.supabase.co/functions/v1/statistik-erfassen';
+  const key = 'sb_publishable_qjI4Gb5g2o9oG6LiIBRuKw_yBmP29ZN';
+  function record(event, detail = '') {
+    if (location.hostname !== 'foerderverein-wildfang.github.io') return;
+    fetch(endpoint, {method:'POST',mode:'cors',keepalive:true,
+      headers:{'Content-Type':'application/json','apikey':key},
+      body:JSON.stringify({seite:site,ereignis:event,details:String(detail).slice(0,100)})
+    }).then(r => {if(!r.ok) console.warn('Statistik HTTP',r.status);})
+      .catch(() => console.warn('Statistik nicht erreichbar'));
+  }
+  window.fvStatistik = {record};
+  record('seitenaufruf');
+  document.addEventListener('click', event => {
+    const a=event.target.closest('a[href]');
+    if (a) {
+      let host=''; const href=a.getAttribute('href')||'';
+      try {host=new URL(href,location.href).hostname.toLowerCase();} catch (_) {}
+      if (host==='facebook.com'||host.endsWith('.facebook.com')) record('facebook_klick');
+      else if(host==='instagram.com'||host.endsWith('.instagram.com')) record('instagram_klick');
+      else if(href.includes('/mitmachen/')) record('button_klick','mitglied_werden');
+      else if(host==='wa.me'||host.includes('whatsapp.com')) record('button_klick','whatsapp');
+      else if(href.startsWith('mailto:')) record('button_klick','email');
+      else if(href.includes('/foerderverein/')) record('button_klick','schulwebseite');
+    }
+    const b=event.target.closest('button[data-page]');
+    if(b && site==='vereinsapp') record('button_klick','navigation_'+b.dataset.page);
+  },true);
+})();
+</script>
 </body>
 </html>
