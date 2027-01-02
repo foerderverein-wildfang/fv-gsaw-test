@@ -765,11 +765,11 @@
     <strong id="bereichInstagram">–</strong>
   </div>
   <!-- Weitere Aktivitäten: bis zur getrennten serverseitigen Erfassung keine Zahlen vortäuschen -->
-  <div class="bereich-zeile"><span>🟢 WhatsApp-Kanal</span><small class="auswertung-offen">Noch nicht getrennt erfasst</small></div>
-  <div class="bereich-zeile"><span>💬 WhatsApp-Nachricht</span><small class="auswertung-offen">Noch nicht getrennt erfasst</small></div>
-  <div class="bereich-zeile"><span>❤️ Mitglied werden</span><small class="auswertung-offen">Noch nicht getrennt erfasst</small></div>
-  <div class="bereich-zeile"><span>🌐 Schulwebsite</span><small class="auswertung-offen">Noch nicht getrennt erfasst</small></div>
-  <div class="bereich-zeile"><span>✉️ E-Mail</span><small class="auswertung-offen">Noch nicht getrennt erfasst</small></div>
+  <div class="bereich-zeile"><span>🟢 WhatsApp-Kanal</span><strong id="klickWhatsappKanal">–</strong></div>
+  <div class="bereich-zeile"><span>💬 WhatsApp-Nachricht</span><strong id="klickWhatsappNachricht">–</strong></div>
+  <div class="bereich-zeile"><span>❤️ Mitglied werden</span><strong id="klickMitgliedWerden">–</strong></div>
+  <div class="bereich-zeile"><span>🌐 Schulwebsite</span><strong id="klickSchulwebsite">–</strong></div>
+  <div class="bereich-zeile"><span>✉️ E-Mail</span><strong id="klickEmail">–</strong></div>
 
 </div>
         </div>
@@ -981,6 +981,24 @@ document.getElementById("bereichFacebook").textContent =
 
 document.getElementById("bereichInstagram").textContent =
   data.instagramKlicks ?? 0;
+
+// Die neuen Werte kommen aus der geschützten Edge Function statistik-auslesen.
+// Bei fehlenden Daten bleibt ein Strich stehen, keine erfundene Null.
+const weitereKlicks = data.weitereKlicks || {};
+const weitereAnzeigen = [
+  ["klickWhatsappKanal", "whatsappKanal"],
+  ["klickWhatsappNachricht", "whatsappNachricht"],
+  ["klickMitgliedWerden", "mitgliedWerden"],
+  ["klickSchulwebsite", "schulwebsite"],
+  ["klickEmail", "email"]
+];
+for (const [id, feld] of weitereAnzeigen) {
+  const wert = weitereKlicks[feld];
+  document.getElementById(id).textContent =
+    Number.isFinite(wert) && wert >= 0
+      ? new Intl.NumberFormat("de-DE").format(wert)
+      : "–";
+}
         note.textContent =
           "Statistikdaten aus der geschützten Abfrage.";
 
