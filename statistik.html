@@ -332,7 +332,41 @@
   font-size: 20px;
   font-weight: 800;
 }/* Diagramm */
+/* Aufklappbare Gewinnspiel-Statistik */
+.gewinnspiel-details {
+  width: 100%;
+}
 
+.gewinnspiel-details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.gewinnspiel-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.gewinnspiel-details summary:hover {
+  border-color: #69d69d;
+}
+
+.gewinnspiel-inhalt {
+  margin: 6px 12px 0;
+  padding: 12px 16px;
+  background: #1c292c;
+  border: 1px solid #38584a;
+  border-radius: 11px;
+  color: #d4e2dc;
+  font-size: 13px;
+}
+
+.gewinnspiel-inhalt div {
+  padding: 7px 0;
+}
+
+.gewinnspiel-inhalt div + div {
+  border-top: 1px solid #38584a;
+}
     .chart-header {
       display: flex;
       justify-content: space-between;
@@ -683,10 +717,20 @@
     <strong id="bereichNfc">–</strong>
   </div>
 
-  <div class="bereich-zeile">
-    <span>🎟️ Gewinnspielseite</span>
-    <strong id="bereichGewinnspiel">–</strong>
+  <details class="gewinnspiel-details">
+  <summary class="bereich-zeile">
+    <span>🎟️ Gewinnspielseite ▾</span>
+    <strong id="bereichGewinnspiel">-</strong>
+  </summary>
+
+  <div class="gewinnspiel-inhalt">
+    <div>🎟️ Rubbelaktionen</div>
+    <div>🎉 Gewinne</div>
+    <div>❌ Nieten</div>
+    <div>✅ Gewinne eingelöst</div>
+    <div>⏳ Gewinne noch offen</div>
   </div>
+</details>
 
   <div class="bereich-zeile">
     <span>🔵 Facebook-Klicks</span>
