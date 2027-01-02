@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -367,6 +367,21 @@
 .gewinnspiel-inhalt div + div {
   border-top: 1px solid #38584a;
 }
+.gewinnspiel-detailzeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gewinnspiel-detailzeile strong {
+  color: var(--green);
+  font-size: 17px;
+}
+.gewinnspiel-detailzeile .nicht-erfasst {
+  color: var(--muted);
+  font-size: 12px;
+}
     .chart-header {
       display: flex;
       justify-content: space-between;
@@ -724,11 +739,11 @@
   </summary>
 
   <div class="gewinnspiel-inhalt">
-    <div>🎟️ Rubbelaktionen</div>
-    <div>🎉 Gewinne</div>
-    <div>❌ Nieten</div>
-    <div>✅ Gewinne eingelöst</div>
-    <div>⏳ Gewinne noch offen</div>
+    <div class="gewinnspiel-detailzeile"><span>🎟️ Rubbelaktionen</span><strong id="gewinnspielRubbelaktionen">–</strong></div>
+    <div class="gewinnspiel-detailzeile"><span>🎉 Gewinne</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
+    <div class="gewinnspiel-detailzeile"><span>❌ Nieten</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
+    <div class="gewinnspiel-detailzeile"><span>✅ Gewinne eingelöst</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
+    <div class="gewinnspiel-detailzeile"><span>⏳ Gewinne noch offen</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
   </div>
 </details>
 
@@ -919,6 +934,13 @@ let aktuellerZeitraum = "gesamt";
               ? new Intl.NumberFormat("de-DE").format(data[key])
               : "–";
         }
+
+        // Die vorhandene geschützte Abfrage zählt rubellos_aufgedeckt
+        // bereits als gewinnspielaktionen. Keine zweite Zählung nötig.
+        document.getElementById("gewinnspielRubbelaktionen").textContent =
+          Number.isFinite(data.gewinnspielaktionen)
+            ? new Intl.NumberFormat("de-DE").format(data.gewinnspielaktionen)
+            : "–";
 
         /*
          * DIAGRAMM AKTUALISIEREN
