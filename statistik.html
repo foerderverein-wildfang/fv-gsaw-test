@@ -449,6 +449,45 @@
       text-align: center;
       padding: 15px;
     }
+    /* Kleine Kennzahlen unter dem unveraenderten Besucherdiagramm */
+    .diagramm-kennzahlen {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .diagramm-kennzahl {
+      min-width: 0;
+      padding: 15px 12px;
+      background: #1c292c;
+      border: 1px solid #38504a;
+      border-radius: 11px;
+    }
+    .diagramm-kennzahl .kennzahl-label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .diagramm-kennzahl .kennzahl-wert {
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+    .diagramm-kennzahl:nth-child(2) .kennzahl-wert {
+      color: var(--orange);
+    }
+    .diagramm-kennzahl .kennzahl-hinweis {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+      margin-top: 5px;
+    }
+    @media (max-width: 480px) {
+      .diagramm-kennzahlen { grid-template-columns: 1fr; }
+    }
+
 
     @media (max-width: 800px) {
       .cards {
@@ -722,6 +761,23 @@
           >
             Diagrammdaten werden geladen.
           </div>
+          <div class="diagramm-kennzahlen" aria-label="Zusammenfassung der Besucherentwicklung">
+            <div class="diagramm-kennzahl">
+              <div class="kennzahl-label">🏆 Besucherstärkster Tag</div>
+              <div class="kennzahl-wert" id="kennzahlTopTag">–</div>
+              <div class="kennzahl-hinweis" id="kennzahlTopTagInfo">Noch keine Daten</div>
+            </div>
+            <div class="diagramm-kennzahl">
+              <div class="kennzahl-label">📈 Durchschnitt pro Tag</div>
+              <div class="kennzahl-wert" id="kennzahlDurchschnitt">–</div>
+              <div class="kennzahl-hinweis">Seitenaufrufe je Tag mit Daten</div>
+            </div>
+            <div class="diagramm-kennzahl">
+              <div class="kennzahl-label">👥 Eindeutige Besucher</div>
+              <div class="kennzahl-wert" id="kennzahlBesucher">–</div>
+              <div class="kennzahl-hinweis">Im gewählten Zeitraum</div>
+            </div>
+          </div>
 
         </div>
 
@@ -961,6 +1017,7 @@ let aktuellerZeitraum = "gesamt";
          */
 
         await renderChart(data.diagrammDaten);
+          aktualisiereDiagrammKennzahlen(data.diagrammDaten, data.besucher);
 /*
  * BEREICHSSTATISTIK AKTUALISIEREN
  */
@@ -1011,6 +1068,39 @@ for (const [id, feld] of weitereAnzeigen) {
         chartMessage.textContent =
           "Diagrammdaten konnten nicht geladen werden.";
       }
+    }
+
+    /*
+     * ZUSAMMENFASSUNG UNTER DEM DIAGRAMM
+     * Durchschnitt nur ueber Tage mit vorhandenen Diagrammdaten.
+     * Eindeutige Besucher stammen aus dem serverseitig deduplizierten Wert.
+     */
+    function aktualisiereDiagrammKennzahlen(diagrammDaten, besucher) {
+      const topTag = document.getElementById("kennzahlTopTag");
+      const topInfo = document.getElementById("kennzahlTopTagInfo");
+      const durchschnitt = document.getElementById("kennzahlDurchschnitt");
+      const besucherElement = document.getElementById("kennzahlBesucher");
+      const format = new Intl.NumberFormat("de-DE");
+      const tage = Array.isArray(diagrammDaten)
+        ? diagrammDaten.filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.datum)
+            && Number.isFinite(e.seitenaufrufe) && e.seitenaufrufe >= 0)
+        : [];
+      besucherElement.textContent = Number.isFinite(besucher) && besucher >= 0
+        ? format.format(besucher) : "–";
+      if (tage.length === 0) {
+        topTag.textContent = "–";
+        topInfo.textContent = "Noch keine Daten";
+        durchschnitt.textContent = "–";
+        return;
+      }
+      const bester = tage.reduce((a, b) => b.seitenaufrufe > a.seitenaufrufe ? b : a);
+      const [jahr, monat, tag] = bester.datum.split("-");
+      topTag.textContent = `${tag}.${monat}.${jahr}`;
+      topInfo.textContent = `${format.format(bester.seitenaufrufe)} Seitenaufrufe`;
+      const summe = tage.reduce((gesamt, eintrag) => gesamt + eintrag.seitenaufrufe, 0);
+      durchschnitt.textContent = new Intl.NumberFormat("de-DE", {
+        maximumFractionDigits: 1
+      }).format(summe / tage.length);
     }
 
     /*
