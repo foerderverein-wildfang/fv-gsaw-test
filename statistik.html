@@ -804,8 +804,8 @@
 
   <div class="gewinnspiel-inhalt">
     <div class="gewinnspiel-detailzeile"><span>🎟️ Rubbelaktionen</span><strong id="gewinnspielRubbelaktionen">–</strong></div>
-    <div class="gewinnspiel-detailzeile"><span>🎉 Gewinne</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
-    <div class="gewinnspiel-detailzeile"><span>❌ Nieten</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
+    <div class="gewinnspiel-detailzeile"><span>🎉 Gewinne</span><strong id="gewinnspielGewinne">–</strong></div>
+    <div class="gewinnspiel-detailzeile"><span>❌ Nieten</span><strong id="gewinnspielNieten">–</strong></div>
     <div class="gewinnspiel-detailzeile"><span>✅ Gewinne eingelöst</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
     <div class="gewinnspiel-detailzeile"><span>⏳ Gewinne noch offen</span><span class="nicht-erfasst">Noch nicht erfasst</span></div>
   </div>
@@ -1011,6 +1011,18 @@ let aktuellerZeitraum = "gesamt";
           Number.isFinite(data.gewinnspielaktionen)
             ? new Intl.NumberFormat("de-DE").format(data.gewinnspielaktionen)
             : "–";
+        // Gewinn- und Nietenereignisse aus der geschützten Statistikabfrage.
+        // Keine Schätzung aus der 50-Prozent-Gewinnwahrscheinlichkeit.
+        for (const [id, feld] of [
+          ["gewinnspielGewinne", "rubbellosGewinne"],
+          ["gewinnspielNieten", "rubbellosNieten"]
+        ]) {
+          const wert = data[feld];
+          document.getElementById(id).textContent =
+            Number.isFinite(wert) && wert >= 0
+              ? new Intl.NumberFormat("de-DE").format(wert)
+              : "–";
+        }
 
         /*
          * DIAGRAMM AKTUALISIEREN
